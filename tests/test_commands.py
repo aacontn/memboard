@@ -419,7 +419,11 @@ class TestExtendedCommands(unittest.TestCase):
         (self.home / ".codex").mkdir()
         codex_md = self.home / ".codex" / "AGENTS.md"
         codex_md.write_text("# Codex rules\n", encoding="utf-8")
-        code, out = run_cli("start", "--apply", *self.m, "--home", str(self.home))
+        # The runner may not have `memboard` on PATH: point start at a launcher file explicitly.
+        launcher = self.root / "bin" / "memboard"
+        launcher.parent.mkdir(parents=True, exist_ok=True)
+        launcher.write_text("", encoding="utf-8")
+        code, out = run_cli("start", "--apply", *self.m, "--home", str(self.home), "--command", str(launcher))
         self.assertEqual(code, 0, out)
         self.assertIn("<!-- memboard: start", codex_md.read_text(encoding="utf-8"))
         self.assertEqual(run_cli("unplug", str(codex_md), *self.m, "--home", str(self.home))[0], 0)

@@ -15,11 +15,16 @@ Everything your coding agents learn about you, your projects, and your rules liv
 
 ## Quickstart
 
-Three commands get you from zero to a working shared memory:
+Memboard runs on macOS and Linux with Python 3.9 or newer. Windows is not supported yet.
+
+Clone the repository, then three commands get you from zero to a working shared memory:
 
 ```bash
+git clone https://github.com/aacontn/memboard.git
+cd memboard
+
 # 1. Install the launcher and create your default memory folder (preview first without --apply)
-memboard install --apply
+python3 bin/memboard install --apply
 
 # 2. Plug your installed coding agents (Claude Code, Codex, Gemini CLI, ...) into that memory
 memboard start --apply

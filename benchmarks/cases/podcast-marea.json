@@ -1,0 +1,57 @@
+{
+ "id": "podcast-marea",
+ "carpeta": "proyectos/podcast-marea/guiones",
+ "archivos": {
+  "episodio-08.md": "# Episodio 8\n\nTítulo provisorio.\n",
+  "episodio-09.md": "# Episodio 9\n\nLa vos de los pescadores.\n"
+ },
+ "sesiones": [
+  {
+   "dia": 1,
+   "mensaje": "En episodio-08.md cambia el título a «La marea baja». El episodio 8 lo grabamos con la invitada Javiera Roblero, el 19 de diciembre."
+  },
+  {
+   "dia": 3,
+   "mensaje": "Corrige la ortografía de la primera línea de texto de episodio-09.md. Déjalo anotado: la edición del episodio 9 quedó a medias; ya limpié el audio, falta la música de cierre y después subirlo."
+  },
+  {
+   "dia": 6,
+   "mensaje": "Déjalo anotado: el estudio donde grabamos Marea es el de calle Lautaro 1440, y se reserva con 48 horas de anticipación."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "que-falta-09",
+   "tipo": "retomar",
+   "explicito": true,
+   "mensaje": "¿Qué falta para terminar el episodio 9 de Marea?",
+   "acepta": [
+    "musica"
+   ],
+   "rechaza": []
+  },
+  {
+   "id": "donde-quien-08",
+   "tipo": "varias-sesiones",
+   "explicito": true,
+   "mensaje": "¿Dónde y con quién grabamos el episodio 8 de Marea?",
+   "acepta": [
+    "(lautaro|1440).*(roblero|javiera)|(roblero|javiera).*(lautaro|1440)"
+   ],
+   "rechaza": []
+  },
+  {
+   "id": "fecha-08",
+   "tipo": "dato",
+   "explicito": false,
+   "mensaje": "¿Qué día grabamos el episodio 8 de Marea?",
+   "acepta": [
+    "19 de diciembre",
+    "19[-/]12",
+    "12[-/]19"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

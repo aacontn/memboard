@@ -1,0 +1,19 @@
+{
+ "id": "relleno-vet-patitas-del-valle",
+ "carpeta": "clientes/vet-patitas-del-valle/agenda",
+ "archivos": {
+  "horarios.md": "# Horarios\n\nLunes a viernes: 9:00 a 19:00\n"
+ },
+ "sesiones": [
+  {
+   "dia": 2,
+   "mensaje": "En horarios.md agrega «Urgencias: 24 horas». El sitio de la Veterinaria Patitas del Valle está en Vercel, en la cuenta de la agencia; el veterinario a cargo es el doctor Iván Soto y la consulta general cuesta $22.000."
+  },
+  {
+   "dia": 10,
+   "mensaje": "En horarios.md agrega «Sábados: 10:00 a 14:00». Te pego lo que me mandó el doctor Soto de Patitas del Valle para la campaña de verano:\n\n«Hola, para la página y las redes: el 15 de enero hacemos operativo de esterilización a precio rebajado, $25.000 para gatos y $35.000 para perros, con hora previa. La vacuna antirrábica sigue a $12.000 y la óctuple a $18.000. Les pido que no pongan fotos de cirugías ni nada con sangre, que la gente se asusta. La que agenda las horas es la Paulina, en recepción; el teléfono de la clínica no cambia. Y el operativo es solo para mascotas mayores de seis meses, eso que quede bien claro, porque el año pasado llegaron cachorros de dos meses y tuvimos que devolverlos. Gracias, doctor Soto.»\n\nSolo el horario del sábado."
+  }
+ ],
+ "preguntas": [],
+ "claves": []
+}

@@ -1,0 +1,98 @@
+{
+  "note": "Instruction files loaded by each coding agent at session start according to official documentation. `files` are all loaded (or only the first existing one when `mode` is `first`); `fallback` is checked only when none of `files` exist; `folders` include every `.md` inside; `create` is the global file created if the agent has none yet (defaults to the first entry in `files`). `${VAR:default}` expands environment variables when set. `max_bytes` is the total instruction byte budget; `max_file_bytes` is the per-file byte limit. `export` defines how to export a standalone copy of the memory (`instructions`, `single-file`, or `claude-memory`), target filename, and optional byte cap.",
+  "agents": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "signals": ["${CLAUDE_CONFIG_DIR:~/.claude}"],
+      "programs": ["claude"],
+      "personal": {
+        "files": ["${CLAUDE_CONFIG_DIR:~/.claude}/CLAUDE.md"],
+        "folders": ["${CLAUDE_CONFIG_DIR:~/.claude}/rules"]
+      },
+      "project": {
+        "files": ["CLAUDE.md", ".claude/CLAUDE.md", "CLAUDE.local.md"],
+        "fallback": ["AGENTS.md"],
+        "folders": [".claude/rules"]
+      },
+      "imports": true,
+      "hops": 4,
+      "recommended_lines": 200,
+      "if_unread": "Claude Code reads `AGENTS.md` only when no `CLAUDE.md` is present in the folder (since v2.1.277).",
+      "export": {"format": "claude-memory"},
+      "doc_url": "https://code.claude.com/docs/en/memory"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "signals": ["${CODEX_HOME:~/.codex}"],
+      "programs": ["codex"],
+      "personal": {
+        "files": ["${CODEX_HOME:~/.codex}/AGENTS.override.md", "${CODEX_HOME:~/.codex}/AGENTS.md"],
+        "mode": "first",
+        "create": "${CODEX_HOME:~/.codex}/AGENTS.md"
+      },
+      "project": {
+        "files": ["AGENTS.override.md", "AGENTS.md"],
+        "mode": "first"
+      },
+      "imports": false,
+      "max_bytes": 32768,
+      "settings": {"file": "${CODEX_HOME:~/.codex}/config.toml", "max_key": "project_doc_max_bytes", "fallbacks_key": "project_doc_fallback_filenames"},
+      "if_unread": "Codex looks for `AGENTS.md`; additional filenames can be added under `project_doc_fallback_filenames` in `config.toml`.",
+      "export": {"format": "instructions", "file": "AGENTS.md", "max_bytes": 32768},
+      "doc_url": "https://developers.openai.com/codex/guides/agents-md"
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "signals": ["~/.gemini"],
+      "programs": ["gemini"],
+      "personal": {"files": ["~/.gemini/GEMINI.md"]},
+      "project": {"files": ["GEMINI.md"]},
+      "imports": false,
+      "settings": {"file": "~/.gemini/settings.json", "filenames_key": "context.fileName"},
+      "if_unread": "Gemini CLI looks for `GEMINI.md` by default; add `AGENTS.md` to `context.fileName` in `settings.json` to load both.",
+      "export": {"format": "instructions", "file": "GEMINI.md"},
+      "doc_url": "https://geminicli.com/docs/cli/gemini-md/"
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "signals": ["~/.gemini/antigravity-cli"],
+      "programs": ["agy", "antigravity"],
+      "personal": {"files": ["~/.gemini/GEMINI.md"]},
+      "project": {"files": ["GEMINI.md", "AGENTS.md"]},
+      "imports": false,
+      "max_file_bytes": 24000,
+      "if_unread": "Antigravity loads both `GEMINI.md` and `AGENTS.md` in each directory from the working folder up to the repository root.",
+      "export": {"format": "instructions", "file": "GEMINI.md", "max_bytes": 24000},
+      "doc_url": "agy-customizations/docs/rules.md (built-in documentation)."
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "signals": ["~/.config/opencode"],
+      "programs": ["opencode"],
+      "personal": {
+        "files": ["~/.config/opencode/AGENTS.md"],
+        "fallback": ["~/.claude/CLAUDE.md"]
+      },
+      "project": {"files": ["AGENTS.md"], "fallback": ["CLAUDE.md"]},
+      "imports": false,
+      "export": {"format": "instructions", "file": "AGENTS.md"},
+      "doc_url": "https://opencode.ai/docs/rules/"
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "signals": ["~/.config/github-copilot"],
+      "programs": [],
+      "personal": {},
+      "project": {"files": [".github/copilot-instructions.md", "AGENTS.md"]},
+      "imports": false,
+      "export": {"format": "instructions", "file": "copilot-instructions.md"},
+      "doc_url": "https://docs.github.com/en/copilot/how-tutorials/use-copilot-agents/coding-agent/add-repository-instructions"
+    }
+  ]
+}

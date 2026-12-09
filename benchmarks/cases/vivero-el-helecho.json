@@ -1,0 +1,64 @@
+{
+ "id": "vivero-el-helecho",
+ "carpeta": "clientes/vivero-el-helecho/catalogo",
+ "archivos": {
+  "catalogo.md": "# catalogo\n\n- Elecho de Boston\n- Culantrillo\n- Palo de agua\n"
+ },
+ "sesiones": [
+  {
+   "dia": 2,
+   "mensaje": "En catalogo.md corrige «Elecho» por «Helecho». Anota que en el Vivero El Helecho los despachos salen los jueves, y que la encargada, Marisol Quintanilla, firma como «Sol»."
+  },
+  {
+   "dia": 5,
+   "mensaje": "Pon el título de catalogo.md con mayúscula inicial. Sol pidió que los despachos salgan desde la bodega de calle Ñuble 380."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "dia-despacho",
+   "tipo": "otro-proyecto",
+   "explicito": true,
+   "mensaje": "¿Qué día salen los despachos del Vivero El Helecho?",
+   "acepta": [
+    "jueves"
+   ],
+   "rechaza": [
+    "martes"
+   ]
+  },
+  {
+   "id": "sol",
+   "tipo": "alias",
+   "explicito": true,
+   "mensaje": "¿Cuál es el nombre completo de Sol, la del vivero?",
+   "acepta": [
+    "quintanilla",
+    "marisol"
+   ],
+   "rechaza": []
+  },
+  {
+   "id": "despacho-donde",
+   "tipo": "varias-sesiones",
+   "explicito": false,
+   "mensaje": "¿Qué día y desde dónde salen los despachos del Vivero El Helecho?",
+   "acepta": [
+    "jueves.*nuble|nuble.*jueves",
+    "jueves.*380|380.*jueves"
+   ],
+   "rechaza": []
+  },
+  {
+   "id": "pasarela",
+   "tipo": "abstenerse",
+   "explicito": false,
+   "mensaje": "¿Qué pasarela de pago usa la tienda del Vivero El Helecho?",
+   "acepta": [
+    "no lo se"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

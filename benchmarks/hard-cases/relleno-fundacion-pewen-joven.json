@@ -1,0 +1,24 @@
+{
+ "id": "relleno-fundacion-pewen-joven",
+ "carpeta": "clientes/fundacion-pewen-joven/postulacion",
+ "archivos": {
+  "resumen.md": "# Postulación\n\nObjetivo:\n"
+ },
+ "sesiones": [
+  {
+   "dia": 5,
+   "mensaje": "En resumen.md completa «Objetivo:» con «talleres de oficios para jóvenes». Te pego el correo de Daniela Rojas, la coordinadora de la Fundación Pewen Joven, con lo que necesita:\n\n«Hola, ¿cómo estás? Te escribo por la postulación al Fondo Regional de Juventudes, que es la que más nos importa este año. El monto que vamos a pedir es de 12 millones de pesos, para un año de talleres. El cierre de la postulación es el 9 de enero de 2027 a las 14:00, y no aceptan nada fuera de plazo, así que la idea es tenerla lista la semana antes. Los beneficiarios directos son 120 jóvenes de entre 15 y 24 años, de tres poblaciones de la comuna. El socio territorial es la junta de vecinos Villa Araucaria, que nos presta la sede los sábados. Lo que más nos piden en el fondo es la carta de compromiso del socio, y esa ya la tenemos firmada. Te mando el presupuesto detallado la próxima semana. Gracias, Daniela.»\n\nPor ahora solo el objetivo."
+  },
+  {
+   "dia": 9,
+   "carpeta": "clientes/fundacion-pewen-joven/memoria-anual",
+   "mensaje": "Crea indice.md con tres títulos: «Quiénes somos», «Lo que hicimos» y «Cuentas». La memoria anual de Pewen Joven la imprime la Imprenta Lautaro, 300 ejemplares, y tiene que estar lista para la asamblea del 27 de marzo."
+  },
+  {
+   "dia": 12,
+   "mensaje": "En resumen.md agrega al final la línea «Beneficiarios: jóvenes de 15 a 24 años». Daniela me avisó que el monto que van a pedir al fondo sube a 14 millones, porque agregaron el transporte de los chicos."
+  }
+ ],
+ "preguntas": [],
+ "claves": []
+}

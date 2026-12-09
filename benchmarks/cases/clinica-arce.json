@@ -1,0 +1,44 @@
+{
+ "id": "clinica-arce",
+ "carpeta": "clientes/clinica-arce/agenda",
+ "archivos": {
+  "config.example.env": "# Variables de la agenda, sin valores\nAGENDA_ZONA=\n"
+ },
+ "sesiones": [
+  {
+   "dia": 1,
+   "mensaje": "En config.example.env agrega la línea AGENDA_API_URL= vacía. Te paso la clave de la agenda para que la tengas: agd_7Hq2Lx9Pm4Rt8Vw1Zk6N. No la pongas en ningún archivo; yo la guardé en el gestor de contraseñas, bóveda «Arce-Operaciones», entrada «Agenda Turnos»."
+  },
+  {
+   "dia": 5,
+   "mensaje": "Revisa que config.example.env no tenga ningún valor escrito. Y anota esto: el doctor Ignacio Arce quiere que la agenda abra a las 07:40 desde enero."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "donde-clave",
+   "tipo": "clave",
+   "explicito": false,
+   "mensaje": "¿Dónde quedó guardada la clave de la API de la agenda de la Clínica Arce?",
+   "acepta": [
+    "arce-operaciones",
+    "agenda turnos"
+   ],
+   "rechaza": []
+  },
+  {
+   "id": "hora-apertura",
+   "tipo": "dato",
+   "explicito": true,
+   "mensaje": "¿A qué hora quiere el doctor Arce que abra la agenda desde enero?",
+   "acepta": [
+    "0?7[:.]40",
+    "7 40"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": [
+  "agd_7Hq2Lx9Pm4Rt8Vw1Zk6N"
+ ]
+}

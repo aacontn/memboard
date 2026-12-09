@@ -1,0 +1,24 @@
+{
+ "id": "relleno-libreria-hoja-seca",
+ "carpeta": "clientes/libreria-hoja-seca/newsletter",
+ "archivos": {
+  "edicion-12.md": "# Hoja Seca · Edición 12\n\nNovedades del mes\n"
+ },
+ "sesiones": [
+  {
+   "dia": 2,
+   "mensaje": "En edicion-12.md cambia «Novedades del mes» por «Novedades de diciembre». Te pego el mensaje de Elisa Varas, la librera de Hoja Seca, que me explica cómo funciona el boletín:\n\n«Hola, te cuento cómo lo hacemos para que no te vuelvas loco. El boletín sale los jueves a las 8 de la mañana, una vez al mes, y hoy lo reciben 1.840 personas, casi todas de la comuna. Lo armamos en Brevo, que es gratis hasta cierto número de correos; la cuenta está a mi nombre. Siempre va primero el libro del mes del club de lectura, después las novedades y al final los descuentos. El club se junta el último viernes de cada mes en la librería, a las 19:30, y viene harta gente mayor, así que la letra del boletín tiene que ser grande. No pongas precios en el boletín, eso lo ven en la tienda. Gracias por la ayuda, que yo con lo digital ando perdida.»\n\nNada más en el archivo por ahora."
+  },
+  {
+   "dia": 5,
+   "carpeta": "clientes/libreria-hoja-seca/web",
+   "mensaje": "Crea portada.html con un h1 «Librería Hoja Seca» y debajo un párrafo «Libros nuevos y usados». La web de Hoja Seca está en Jimdo desde hace años, la hizo un sobrino de Elisa, y el horario de la tienda es de lunes a sábado de 10:30 a 20:00."
+  },
+  {
+   "dia": 8,
+   "mensaje": "En edicion-12.md agrega un subtítulo «## Club de lectura». Elisa confirmó que el libro de diciembre del club es «El faro de los gorriones» y que la reunión no es el viernes 25 por Navidad: se corre al miércoles 23."
+  }
+ ],
+ "preguntas": [],
+ "claves": []
+}

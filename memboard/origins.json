@@ -1,0 +1,17 @@
+[
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "where": "Stored in your ChatGPT cloud account, not in any local file on this computer."
+  },
+  {
+    "id": "claude",
+    "name": "Claude app",
+    "where": "Stored in your Claude account (claude.ai and desktop/mobile apps). Separate from local Claude Code files."
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini app",
+    "where": "Stored in your Google account. Separate from Gemini CLI, which reads local instruction files."
+  }
+]

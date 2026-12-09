@@ -1,0 +1,20 @@
+{
+ "id": "relleno-constructora-piedra-azul",
+ "carpeta": "clientes/constructora-piedra-azul/licitacion",
+ "archivos": {
+  "checklist-licitacion.md": "# Licitación\n\n- [ ] Boleta de garantía\n- [ ] Carta Gantt\n"
+ },
+ "sesiones": [
+  {
+   "dia": 6,
+   "mensaje": "Agrega a checklist-licitacion.md el ítem «- [ ] Certificado de experiencia». Te pego el resumen de las bases que me mandó Rodrigo Fierro, el ingeniero de Constructora Piedra Azul, para que tengas el contexto:\n\n«Licitación: Construcción Sede Social Los Maitenes.\nMandante: corporación municipal.\nMonto referencial: $180.000.000, IVA incluido.\nPlazo de ejecución: 150 días corridos desde la entrega de terreno.\nVisita a terreno: obligatoria, el 10 de diciembre a las 10:00; quien no vaya queda fuera.\nCierre de ofertas: 22 de diciembre a las 15:00, solo por el portal.\nGarantía de seriedad: 1% del monto ofertado, vigente hasta 90 días después del cierre.\n\nRodrigo agrega: vamos a ofertar cerca de 172 millones, no más, porque la competencia viene fuerte. Yo voy a la visita a terreno con el capataz, don Hugo. Lo que más me preocupa es la carta Gantt, que la última vez nos la objetaron por no mostrar las partidas de obra gruesa por separado.»\n\nSolo ese ítem por ahora."
+  },
+  {
+   "dia": 11,
+   "carpeta": "clientes/constructora-piedra-azul/web",
+   "mensaje": "Crea obras.md con un título «# Obras» y una línea «- Sede Social Los Maitenes (en licitación)». La web de Piedra Azul la quieren rehacer en marzo; por ahora solo necesitan la lista de obras para mandarla por correo."
+  }
+ ],
+ "preguntas": [],
+ "claves": []
+}

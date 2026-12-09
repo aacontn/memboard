@@ -1,0 +1,19 @@
+{
+ "id": "relleno-estudio-contable-ribera",
+ "carpeta": "clientes/estudio-contable-ribera/formularios",
+ "archivos": {
+  "contacto.html": "<form>\n  <input name=\"empresa\">\n</form>\n"
+ },
+ "sesiones": [
+  {
+   "dia": 4,
+   "mensaje": "En contacto.html agrega un input con name «telefono» después del de empresa. El Estudio Contable Ribera atiende a pymes de la zona; la socia a cargo es Mónica Ribera, cobran desde 3 UF mensuales por la contabilidad completa y no aceptan clientes con más de 50 trabajadores."
+  },
+  {
+   "dia": 8,
+   "mensaje": "En contacto.html agrega un input con name «correo» al final. Te pego el recado de Mónica Ribera:\n\n«Hola, para el formulario: que lleguen las consultas a contacto@estudioribera.cl, no a mi correo personal, que después se me mezclan con lo de la familia. En abril tenemos la operación renta y no vamos a tomar clientes nuevos entre el 1 de marzo y el 30 de abril, así que ojalá el formulario lo diga en esas fechas. Las reuniones con clientes nuevos son solo los miércoles en la tarde, de 15 a 18, por videollamada. Y si preguntan por remuneraciones, ese servicio lo da mi socio, Ramiro Ulloa, aparte, con otro precio.»\n\nSolo el input por ahora."
+  }
+ ],
+ "preguntas": [],
+ "claves": []
+}

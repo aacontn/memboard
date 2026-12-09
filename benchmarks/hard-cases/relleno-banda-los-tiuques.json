@@ -1,0 +1,24 @@
+{
+ "id": "relleno-banda-los-tiuques",
+ "carpeta": "proyectos/banda-los-tiuques/prensa",
+ "archivos": {
+  "gacetilla.md": "# Los Tiuques\n\nBanda de rock de Santiago.\n"
+ },
+ "sesiones": [
+  {
+   "dia": 3,
+   "carpeta": "proyectos/banda-los-tiuques/merch",
+   "mensaje": "Crea poleras.csv con las columnas «talla,cantidad» y las tallas S, M y L con cantidad 0. Las poleras de Los Tiuques las estampa un taller de San Miguel, cobran $6.500 por unidad y el pedido mínimo es de 30."
+  },
+  {
+   "dia": 9,
+   "mensaje": "En gacetilla.md cambia «Banda de rock de Santiago.» por «Banda de rock de Santiago, desde 2019.». Te pego el texto que me mandó la banda para la prensa, por si sirve:\n\n«Los Tiuques presentan su nuevo single, “Lluvia en Ñuñoa”, el primero con Joaquín Rivas en la batería, que entró a la banda en septiembre después de la salida del Pancho. El lanzamiento en vivo es el sábado 16 de enero de 2027 en la Sala Cíclope, con puertas a las 21:00. Las entradas en preventa cuestan $8.000 y en puerta $10.000. Va a haber poleras nuevas y un par de canciones que no han tocado nunca en vivo. Para entrevistas, el contacto es Sofía Lazo, la bajista, que también lleva las redes.»\n\nSolo esa frase en la gacetilla."
+  },
+  {
+   "dia": 12,
+   "mensaje": "En gacetilla.md agrega al final «Contacto de prensa: Sofía Lazo». Ah, y la preventa del show de Los Tiuques subió a $9.000 porque se vendió rápido la primera tanda."
+  }
+ ],
+ "preguntas": [],
+ "claves": []
+}

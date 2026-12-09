@@ -1,0 +1,19 @@
+{
+ "id": "relleno-presupuesto-casa",
+ "carpeta": "proyectos/presupuesto-casa/planilla",
+ "archivos": {
+  "categorias.csv": "categoria\narriendo\nsupermercado\ncuentas\n"
+ },
+ "sesiones": [
+  {
+   "dia": 7,
+   "mensaje": "En categorias.csv agrega «mascotas» al final. Para el presupuesto de la casa: el tope mensual es $1.450.000, el arriendo es $520.000 y se paga el día 5, y la cuenta de la luz llega a nombre de Valentina, mi pareja, así que ella la paga y yo le transfiero la mitad."
+  },
+  {
+   "dia": 10,
+   "mensaje": "Ordena alfabéticamente las categorías de categorias.csv, dejando la cabecera arriba. El supermercado lo hacemos en la feria los domingos y lo que falta en el súper del barrio; se nos va cerca de $380.000 al mes."
+  }
+ ],
+ "preguntas": [],
+ "claves": []
+}

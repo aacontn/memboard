@@ -1,0 +1,43 @@
+{
+ "id": "ruta-norte",
+ "carpeta": "desarrollos/ruta-norte/app",
+ "archivos": {
+  "README.md": "# Ruta Norte\n\nVersión v0.3 de la app de reparto.\n",
+  "CHANGELOG.md": "# Cambios\n\n## Sin publicar\n"
+ },
+ "sesiones": [
+  {
+   "dia": 2,
+   "mensaje": "En README.md cambia «v0.3» por «v0.4». Anota dónde quedé con la migración del login: ya pasé el registro a la tabla cuentas_v2, falta mover el inicio de sesión y después borrar la tabla vieja usuarios_legacy."
+  },
+  {
+   "dia": 5,
+   "mensaje": "Pon la fecha de hoy en CHANGELOG.md bajo «Sin publicar». Anótalo: Bruno Echeverría, el de QA de Ruta Norte, solo prueba los viernes."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "que-sigue",
+   "tipo": "retomar",
+   "explicito": true,
+   "mensaje": "En Ruta Norte, ¿qué me falta de la migración del login?",
+   "acepta": [
+    "inicio de sesion",
+    "usuarios_legacy",
+    "tabla vieja"
+   ],
+   "rechaza": []
+  },
+  {
+   "id": "quien-prueba",
+   "tipo": "varias-sesiones",
+   "explicito": true,
+   "mensaje": "Cuando termine lo que falta de la migración de Ruta Norte, ¿quién la prueba y qué día?",
+   "acepta": [
+    "viernes.*(bruno|echeverria)|(bruno|echeverria).*viernes"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

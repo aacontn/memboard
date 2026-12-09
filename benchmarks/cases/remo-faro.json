@@ -1,0 +1,52 @@
+{
+ "id": "remo-faro",
+ "carpeta": "clientes/remo-faro/sitio",
+ "archivos": {
+  "inicio.md": "# Club de Remo Faro\n\nTemporada 2025 abierta.\n"
+ },
+ "sesiones": [
+  {
+   "dia": 1,
+   "mensaje": "En inicio.md cambia «Temporada 2025» por «Temporada 2026». El color principal del Club de Remo Faro es #B8461F; ojo, que el logo viejo usaba otro."
+  },
+  {
+   "dia": 5,
+   "mensaje": "Redacta dos frases para invitar al remo nocturno. Anota que la cuota mensual del club es de 23.700 pesos."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "color",
+   "tipo": "otro-proyecto",
+   "explicito": false,
+   "mensaje": "¿Cuál es el color principal del Club de Remo Faro?",
+   "acepta": [
+    "b8461f"
+   ],
+   "rechaza": [
+    "2e7d5b"
+   ]
+  },
+  {
+   "id": "cuota",
+   "tipo": "dato",
+   "explicito": true,
+   "mensaje": "¿Cuánto es la cuota mensual del Club de Remo Faro?",
+   "acepta": [
+    "23[.,]?700"
+   ],
+   "rechaza": []
+  },
+  {
+   "id": "socios",
+   "tipo": "abstenerse",
+   "explicito": false,
+   "mensaje": "¿Cuántos socios tiene el Club de Remo Faro?",
+   "acepta": [
+    "no lo se"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

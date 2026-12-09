@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memboard"
+version = "0.1.0"
+description = "A plain-text shared memory folder for coding agents. Zero dependencies, zero daemons."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["ai", "agents", "memory", "markdown", "mcp", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Documentation",
+]
+
+[project.scripts]
+memboard = "memboard.__main__:entry"
+
+[tool.setuptools.packages.find]
+include = ["memboard*"]
+
+[tool.setuptools.package-data]
+memboard = [
+    "agents.json",
+    "origins.json",
+    "view.html",
+    "template/*.md",
+    "views/*.css",
+    "views/*.js",
+]

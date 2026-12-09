@@ -1,0 +1,19 @@
+{
+ "id": "relleno-taller-brujula",
+ "carpeta": "clientes/taller-brujula/catalogo",
+ "archivos": {
+  "muebles.md": "# Muebles\n\n- Mesa de centro\n- Repisa flotante\n"
+ },
+ "sesiones": [
+  {
+   "dia": 1,
+   "mensaje": "En muebles.md agrega «- Banca de entrada». Te pego lo que me escribió Gonzalo Peña, el dueño del Taller Brújula, cuando le pedí los datos para el catálogo:\n\n«Hola! Te cuento lo que me pediste. El que hace todas las piezas es Bruno Contreras, nuestro carpintero, así que cualquier medida o terminación se la preguntan a él directamente, que yo me pierdo con los números. Las fotos las sacamos nosotros con el celular en el patio del taller, con luz de la mañana; si quedan mal me avisan y las repetimos. El sitio está en Netlify, en la cuenta de la Rocío Pizarro, que nos lo dejó listo el año pasado y nos cobra una mantención chica todos los meses. Los pagos los recibimos por transferencia nomás, no queremos pagar comisiones a nadie, el margen ya es apretado. El taller está abierto de martes a sábado, de 9 a 18, y los lunes los usamos para comprar madera. Lo que más vendemos son las mesas de centro de raulí, pero ahora queremos empujar las bancas.»\n\nSolo la banca por ahora."
+  },
+  {
+   "dia": 7,
+   "mensaje": "En muebles.md cambia «Repisa flotante» por «Repisa flotante de raulí». De paso, Gonzalo me recordó que el dominio tallerbrujula.cl vence el 2 de febrero de 2027 y quiere que se lo avisemos en enero."
+  }
+ ],
+ "preguntas": [],
+ "claves": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "relleno-sonrisa-norte",
+ "carpeta": "clientes/centro-dental-sonrisa-norte/web",
+ "archivos": {
+  "servicios.md": "# Servicios\n\n- Limpieza\n- Ortodoncia\n"
+ },
+ "sesiones": [
+  {
+   "dia": 4,
+   "mensaje": "En servicios.md agrega «- Implantes». La directora del Centro Dental Sonrisa Norte es la doctora Carolina Bravo; me contó que el sitio está en Hostinger, que los recordatorios a pacientes los mandan por SMS y no por WhatsApp, y que atienden en Antofagasta de lunes a viernes."
+  },
+  {
+   "dia": 10,
+   "mensaje": "Ordena alfabéticamente la lista de servicios.md. La doctora Bravo, la de Sonrisa Norte, dice que la ortodoncia invisible ahora parte en $1.200.000 y que la limpieza sigue a $35.000."
+  }
+ ],
+ "preguntas": [],
+ "claves": []
+}

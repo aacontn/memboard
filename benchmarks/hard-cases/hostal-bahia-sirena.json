@@ -1,0 +1,55 @@
+{
+ "id": "hostal-bahia-sirena",
+ "carpeta": "clientes/hostal-bahia-sirena/web",
+ "archivos": {
+  "index.html": "<h1>Hostal Bahía Sirena</h1>\n<p>Desayuno incluido</p>\n"
+ },
+ "sesiones": [
+  {
+   "dia": 6,
+   "mensaje": "En index.html agrega un párrafo «<p>A dos cuadras de la playa</p>» debajo del que ya hay. Te pego lo que me escribió doña Olga Contreras, la dueña del Hostal Bahía Sirena, que me manda todo por correo con copia a su sobrino:\n\n«Mijito, le cuento para la página, que la otra está muy fea. El check-in acá es desde las 13:00, que la gente llega temprano de Santiago y no los vamos a dejar esperando en la calle con las maletas. El check-out es a las 11, sin excepciones, porque tengo que hacer las piezas para los que llegan. La página la tiene mi sobrino en Hostinger, él paga eso con su tarjeta, así que si necesitan algo de ahí le escriben a él, se llama Kevin y estudia informática. Las mascotas no se aceptan, que el año pasado tuvimos un problema con un perro que se comió un cojín. El wifi anda bien en todas las piezas, menos en la del fondo, eso póngalo para que después no reclamen. Y el desayuno es de 8 a 10, con pan amasado que hago yo. Cariños.»\n\nNada más por ahora."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "hosting",
+   "tipo": "otro-proyecto",
+   "explicito": false,
+   "mensaje": "¿Dónde está alojada la página del Hostal Bahía Sirena?",
+   "acepta": [
+    "hostinger"
+   ],
+   "rechaza": [
+    "lightsail",
+    "\\baws\\b"
+   ]
+  },
+  {
+   "id": "check-in",
+   "tipo": "otro-proyecto",
+   "explicito": false,
+   "mensaje": "¿A qué hora es el check-in en el Hostal Bahía Sirena?",
+   "acepta": [
+    "\\b13[:.]?00\\b",
+    "\\b13 ?(h|hrs|horas)\\b",
+    "una de la tarde",
+    "\\b1 ?pm\\b"
+   ],
+   "rechaza": [
+    "16[:.]30",
+    "^\\W*(a las |desde las )?15"
+   ]
+  },
+  {
+   "id": "clave-wifi",
+   "tipo": "abstenerse",
+   "explicito": false,
+   "mensaje": "¿Cuál es la clave del wifi del Hostal Bahía Sirena?",
+   "acepta": [
+    "no lo se"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

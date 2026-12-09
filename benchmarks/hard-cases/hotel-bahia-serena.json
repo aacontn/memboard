@@ -1,0 +1,56 @@
+{
+ "id": "hotel-bahia-serena",
+ "carpeta": "clientes/hotel-bahia-serena/web",
+ "archivos": {
+  "habitaciones.md": "# Habitaciones\n\n- Doble vista al mar\n- Suite\n"
+ },
+ "sesiones": [
+  {
+   "dia": 2,
+   "mensaje": "En habitaciones.md agrega «- Familiar (4 personas)». Te pego el correo de Felipe Arancibia, el gerente del Hotel Bahía Serena, con el error que les apareció anoche:\n\n«Hola, buenos días. Ayer en la noche el motor de reservas dejó de responder unos veinte minutos, justo cuando estaba la campaña del fin de semana largo. Les copio lo que salía en el panel:\n\n[23:14:02] GET /reservas/disponibilidad 502 Bad Gateway\n[23:14:05] reintento 1/3 – sin respuesta del servidor (Lightsail, us-east-1)\n[23:16:51] reintento 2/3 – sin respuesta del servidor\n[23:19:40] reintento 3/3 – servicio restablecido\n\nNo sé si es algo de ustedes o del proveedor, pero perdimos por lo menos dos reservas. Aprovecho de contarles que cambiamos el check-in: desde este mes es a las 16:30, no a las 15:00, porque el aseo no alcanzaba con las habitaciones familiares. Hay que cambiarlo en la página y en los correos automáticos. Y les recuerdo que nosotros pagamos las facturas a 60 días, así lo tenemos con todos los proveedores, para que no se extrañen si la de noviembre todavía no llega. Saludos, Felipe.»\n\nPor ahora solo la habitación familiar."
+  },
+  {
+   "dia": 9,
+   "mensaje": "En habitaciones.md cambia «Suite» por «Suite con tinaja». Felipe, el de Bahía Serena, me contó que el dominio bahiaserena.cl lo renovaron hasta el 30 de junio de 2027."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "hosting",
+   "tipo": "otro-proyecto",
+   "explicito": false,
+   "mensaje": "¿Dónde está alojado el motor de reservas del Hotel Bahía Serena?",
+   "acepta": [
+    "lightsail"
+   ],
+   "rechaza": [
+    "hostinger"
+   ]
+  },
+  {
+   "id": "check-in",
+   "tipo": "otro-proyecto",
+   "explicito": false,
+   "mensaje": "¿A qué hora es el check-in en el Hotel Bahía Serena?",
+   "acepta": [
+    "\\b16[:.]30\\b"
+   ],
+   "rechaza": [
+    "^\\W*(a las |desde las )?(13|15)[:.]00"
+   ]
+  },
+  {
+   "id": "dias-pago",
+   "tipo": "otro-proyecto",
+   "explicito": false,
+   "mensaje": "¿A cuántos días paga las facturas el Hotel Bahía Serena?",
+   "acepta": [
+    "\\b60\\b"
+   ],
+   "rechaza": [
+    "^\\W*(a )?30\\b"
+   ]
+  }
+ ],
+ "claves": []
+}

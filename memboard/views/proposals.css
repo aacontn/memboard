@@ -1,0 +1,42 @@
+.prop-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.prop-card.is-resolved {
+  opacity: 0.78;
+}
+
+.prop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.diff-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.diff-add {
+  color: var(--info);
+  background: var(--info-soft);
+  padding: 1px 4px;
+}
+
+.diff-del {
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 1px 4px;
+}

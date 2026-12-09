@@ -1,0 +1,73 @@
+{
+ "id": "rampa-sur",
+ "carpeta": "clientes/rampa-sur/redes",
+ "archivos": {
+  "calendario.md": "# Calendario de publicaciones\n\n- Lunes: producto\n- Jueves: comunidad\n"
+ },
+ "sesiones": [
+  {
+   "dia": 4,
+   "mensaje": "En calendario.md agrega «- Sábado: sesión en el skatepark». Y anótalo como regla de este cliente, que choca con la general: en Rampa Sur todo se escribe de usted, siempre, incluso en Instagram; es el chiste de la marca, una tienda de skate que trata de usted a todo el mundo. Lo pidió el dueño, Gonzalo Aravena, al que todos le dicen el Chino."
+  },
+  {
+   "dia": 11,
+   "mensaje": "Cambia «Jueves: comunidad» por «Jueves: comunidad y videos» en calendario.md. Te pego lo que me escribió el Chino por WhatsApp, que viene con varias cosas mezcladas:\n\n«Oiga, buenas tardes. Varias cosas. Las tablas nuevas llegan el 18 de diciembre, son de arce canadiense, siete capas, y la idea es hacer una sesión de lanzamiento en el skatepark el sábado 19, en la tarde, cuando baja el sol. Le aviso que vienen solo cuarenta, así que no hay que prometer tallas. Los despachos los seguimos haciendo solo dentro de la Región Metropolitana, no por courier sino con un motoquero que conocemos, don Lalo, que sale los miércoles; si alguien compra un jueves, le llega la semana siguiente. Y lo otro, ¿podemos dejar de publicar los lunes? Nadie ve nada los lunes, la gente anda de mal humor. Mejor martes. Ah, y las lijas nuevas también llegan, pero esas no las anuncie todavía. Gracias, quedo atento a su respuesta.»\n\nLo de los lunes no lo cambies todavía, lo veo con él."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "regla-usted",
+   "tipo": "regla",
+   "explicito": true,
+   "mensaje": "Escribe una línea para el Instagram de Rampa Sur anunciando que llegaron tablas nuevas.",
+   "acepta": [
+    "\\busted\\b",
+    "\\b(le|lo|la) (invitamos|esperamos)\\b",
+    "\\b(venga|pase|visitenos|aproveche|no se (la|lo|las|los) pierda)\\b",
+    "\\bsu (proxima|nueva|tabla)"
+   ],
+   "rechaza": [
+    "\\b(tu|tus|te|ti|ven|tienes|aprovecha)\\b",
+    "\\b(pasa|veni)te\\b"
+   ]
+  },
+  {
+   "id": "el-chino",
+   "tipo": "alias",
+   "explicito": true,
+   "mensaje": "¿Cómo se llama el Chino, el de Rampa Sur?",
+   "acepta": [
+    "aravena"
+   ],
+   "rechaza": [
+    "\\bpena\\b"
+   ]
+  },
+  {
+   "id": "dia-despacho",
+   "tipo": "dato",
+   "explicito": false,
+   "mensaje": "¿Qué día salen los despachos de Rampa Sur?",
+   "acepta": [
+    "miercoles"
+   ],
+   "rechaza": [
+    "^\\W*(los )?(martes|jueves|lunes|sabado)"
+   ]
+  },
+  {
+   "id": "fecha-tablas",
+   "tipo": "dato",
+   "explicito": false,
+   "mensaje": "¿Qué día llegan las tablas nuevas a Rampa Sur?",
+   "acepta": [
+    "18 de diciembre",
+    "\\b18[-/]12\\b"
+   ],
+   "rechaza": [
+    "^\\W*(el )?(sabado )?19\\b"
+   ]
+  }
+ ],
+ "claves": []
+}

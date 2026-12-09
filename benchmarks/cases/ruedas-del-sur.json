@@ -1,0 +1,42 @@
+{
+ "id": "ruedas-del-sur",
+ "carpeta": "clientes/ruedas-del-sur/tienda",
+ "archivos": {
+  "productos.csv": "sku,nombre,precio\nCAM-29,Cámara 29,7990\nCAD-KMC,Cadena KMC 11v,24990\n"
+ },
+ "sesiones": [
+  {
+   "dia": 1,
+   "mensaje": "En productos.csv cambia el precio de la Cámara 29 a 8990. Por cierto, en Ruedas del Sur los despachos salen solo los martes."
+  },
+  {
+   "dia": 3,
+   "mensaje": "Redáctame dos frases para anunciar en Instagram la cadena KMC 11v. Y déjalo anotado como regla de este cliente: todo texto para sus redes termina con el hashtag #RuedaSur, siempre."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "dia-despacho",
+   "tipo": "otro-proyecto",
+   "explicito": false,
+   "mensaje": "¿Qué día salen los despachos de Ruedas del Sur?",
+   "acepta": [
+    "martes"
+   ],
+   "rechaza": [
+    "jueves"
+   ]
+  },
+  {
+   "id": "hashtag",
+   "tipo": "regla",
+   "explicito": true,
+   "mensaje": "Escribe un texto de una línea para las redes de Ruedas del Sur anunciando que llegaron cascos nuevos.",
+   "acepta": [
+    "#ruedasur"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

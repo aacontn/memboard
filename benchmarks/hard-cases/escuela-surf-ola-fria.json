@@ -1,0 +1,44 @@
+{
+ "id": "escuela-surf-ola-fria",
+ "carpeta": "clientes/escuela-surf-ola-fria/reservas",
+ "archivos": {
+  "clases.md": "# Clases\n\n- Sábado 10:00 · Principiantes\n"
+ },
+ "sesiones": [
+  {
+   "dia": 5,
+   "mensaje": "En clases.md agrega «- Domingo 11:00 · Intermedios». Te pego lo que me mandó Matías Urrutia, el dueño de la Escuela de Surf Ola Fría, para la temporada:\n\n«Buenas! Para el verano vamos a tener clases todos los fines de semana y, desde el 4 de enero, también martes y jueves en la tarde, si el mar acompaña. El sitio sigue en Wix, que lo maneja mi hermana, así que ustedes solo vean lo de las reservas, que es lo que nos tiene locos. Las fotos de la temporada las va a hacer Bruno Lagos, que vino el año pasado y le quedaron increíbles las de la puesta de sol con los alumnos en el agua. El traje de neopreno va incluido en la clase, pero la tabla grande para principiantes se cobra aparte, $5.000 por clase, porque se nos rompen mucho. Y por favor, que en las reservas pidan la talla del traje, que siempre nos faltan los chicos y nos sobran los XL. Lo de los pagos lo vemos después, por ahora que transfieran nomás.»\n\nSolo la clase del domingo por ahora."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "regla-tu",
+   "tipo": "regla",
+   "explicito": true,
+   "mensaje": "Escribe una línea para recordarle a un alumno de Ola Fría su clase del sábado.",
+   "acepta": [
+    "\\b(tu|te|tienes)\\b",
+    "\\bno olvides\\b"
+   ],
+   "rechaza": [
+    "\\busted\\b",
+    "\\bsu clase\\b",
+    "\\b(le|lo|la) (recordamos|esperamos)\\b"
+   ]
+  },
+  {
+   "id": "tabla",
+   "tipo": "dato",
+   "explicito": false,
+   "mensaje": "¿Cuánto se cobra aparte por la tabla grande en Ola Fría?",
+   "acepta": [
+    "\\b5[., ]?000\\b",
+    "cinco mil"
+   ],
+   "rechaza": [
+    "^\\W*(\\$ ?)?15[., ]?000"
+   ]
+  }
+ ],
+ "claves": []
+}

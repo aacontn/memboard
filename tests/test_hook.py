@@ -225,7 +225,8 @@ class HookTests(unittest.TestCase):
             hook.command_line("memboard", windows=False),
             "command -v memboard >/dev/null 2>&1 && memboard resume --hook --agent claude-code; true",
         )
-        self.assertEqual(hook.command_line("memboard", windows=True), "memboard resume --hook --agent claude-code")
+        # Claude Code runs hooks through Git Bash on Windows: the same `sh` line, with `/` in paths.
+        self.assertEqual(hook.command_line("memboard", windows=True), hook.command_line("memboard", windows=False))
         self.assertEqual(
             hook.command_line("~/Developer/memboard/bin/memboard", windows=False),
             'test -x "$HOME/Developer/memboard/bin/memboard" && "$HOME/Developer/memboard/bin/memboard" '
@@ -236,10 +237,21 @@ class HookTests(unittest.TestCase):
             'test -x "/opt/My Tools/mb/bin/memboard" && "/opt/My Tools/mb/bin/memboard" '
             'resume --hook --agent claude-code --memory "/opt/My Tools/memory"; true',
         )
-        on_win = hook.command_line("~/mb/bin/memboard", windows=True, home=Path("/c/ana"))
-        self.assertNotIn("test -x", on_win)
-        self.assertNotIn("~", on_win)
-        self.assertTrue(on_win.endswith(" resume --hook --agent claude-code"))
+        self.assertEqual(
+            hook.command_line("~/mb/bin/memboard", windows=True, home=Path("/c/ana")),
+            'test -f "/c/ana/mb/bin/memboard" && "/c/ana/mb/bin/memboard" resume --hook --agent claude-code; true',
+        )
+        self.assertEqual(
+            hook.command_line(r"C:\Users\ana\AppData\Local\memboard\bin\memboard.cmd", r"C:\Users\ana\Memboard",
+                              windows=True),
+            'test -f "C:/Users/ana/AppData/Local/memboard/bin/memboard.cmd" && '
+            '"C:/Users/ana/AppData/Local/memboard/bin/memboard.cmd" resume --hook --agent claude-code '
+            '--memory "C:/Users/ana/Memboard"; true',
+        )
+        with self.assertRaises(hook.HookError):
+            hook.command_line(r"C:\Users\$x\memboard.cmd", windows=True)
+        with self.assertRaises(hook.HookError):
+            hook.command_line("/path/back\\slash/memboard", windows=False)
         for bad in ("", "   ", '/path/with"quote/memboard', "/path/$(sub)/memboard", "/path/`sub`/memboard"):
             with self.assertRaises(hook.HookError):
                 hook.command_line(bad, windows=False)
@@ -340,14 +352,20 @@ class HookTests(unittest.TestCase):
         self.claude_settings()
         bin_dir = self.home / ".local" / "bin"
         bin_dir.mkdir(parents=True)
-        (bin_dir / "memboard").write_bytes(b"#!/bin/sh\n")
-        os.chmod(str(bin_dir / "memboard"), 0o755)
+        # Windows finds commands by the extensions in PATHEXT, so there the launcher is `memboard.cmd`.
+        name = "memboard.cmd" if os.name == "nt" else "memboard"
+        (bin_dir / name).write_bytes(b"#!/bin/sh\n")
+        os.chmod(str(bin_dir / name), 0o755)
         with mock.patch.dict(os.environ, {"PATH": str(bin_dir)}):
             os.environ.pop("MEMBOARD_COMMAND", None)
             os.environ.pop("MEMBOARD_COMANDO", None)
             code, out = run_cli("hook", "--home", str(self.home))
         self.assertEqual(code, 0, out)
-        self.assertIn('test -x "$HOME/.local/bin/memboard" && "$HOME/.local/bin/memboard" resume --hook', out)
+        if os.name == "nt":
+            full = '"%s/.local/bin/memboard.cmd"' % self.home.as_posix()
+            self.assertIn(("test -f %s && %s resume --hook" % (full, full)).lower(), out.lower())
+        else:
+            self.assertIn('test -x "$HOME/.local/bin/memboard" && "$HOME/.local/bin/memboard" resume --hook', out)
         self.assertNotIn("command -v", out)
 
     def test_hook_cli_shows_installs_and_removes(self):

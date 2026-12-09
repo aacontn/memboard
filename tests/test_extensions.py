@@ -228,6 +228,19 @@ class ExtensionsTests(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(cfg.read_text(encoding="utf-8"), before_text)
 
+    def test_toggle_keeps_crlf_line_endings_and_exact_backup(self):
+        cfg = self.home / ".claude" / "settings.json"
+        before = cfg.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        cfg.write_bytes(before)
+        ok, msg = self.toggle_ext(self.find_one(CLAUDE, PLUGIN, "advisor@official-store"), False)
+        self.assertTrue(ok, msg)
+        after = cfg.read_bytes()
+        self.assertEqual(cfg.with_name("settings.json.memboard-before").read_bytes(), before)
+        self.assertNotIn(b"\r\r", after)
+        self.assertEqual(after.count(b"\n"), after.count(b"\r\n"))
+        self.assertTrue(self.toggle_ext(self.find_one(CLAUDE, PLUGIN, "advisor@official-store"), True)[0])
+        self.assertEqual(cfg.read_bytes(), before)
+
     def test_toggle_claude_skill(self):
         cfg = self.home / ".claude" / "settings.json"
         self.assertTrue(self.toggle_ext(self.find_one(CLAUDE, SKILL, "sort"), True)[0])

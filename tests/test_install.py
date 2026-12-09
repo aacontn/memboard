@@ -367,7 +367,7 @@ class InstallTests(unittest.TestCase):
         text = install.launcher_script(p.launcher, p.code_dir, windows=True)
         self.assertTrue(text.startswith("@echo off\r\n"))
         self.assertIn('set "MEMBOARD_COMMAND=%s"\r\n' % p.launcher, text)
-        self.assertIn("setlocal\r\n", text)
+        self.assertIn("setlocal DisableDelayedExpansion\r\n", text)
         self.assertIn('python "%s" %%*\r\n' % (p.code_dir / install.BOOT_SCRIPT), text)
         self.assertNotIn("-m memboard", text)
         self.assertNotIn("\n", text.replace("\r\n", ""))
@@ -376,6 +376,19 @@ class InstallTests(unittest.TestCase):
         self.apply(p, env=env, windows=True)
         self.assertEqual(p.launcher.read_bytes(), text.encode("utf-8"))
         self.assertTrue((p.code_dir / "memboard" / "__main__.py").is_file())
+        # Git Bash does not run `memboard.cmd` by its bare name: an `sh` launcher with LF endings sits next to it.
+        shell = p.launcher.parent / "memboard"
+        self.assertEqual(install.shell_launcher_path(p.launcher), shell)
+        self.assertEqual(
+            shell.read_bytes().decode("utf-8"),
+            "#!/bin/sh\n"
+            "# Created by `memboard install`: runs the installed copy of Memboard.\n"
+            'MEMBOARD_COMMAND="%s" PYTHONDONTWRITEBYTECODE=1 exec python "%s" "$@"\n'
+            % (shell.as_posix(), (p.code_dir / install.BOOT_SCRIPT).as_posix()),
+        )
+        self.assertEqual(self.make_plan(env=env, windows=True).launcher_action, install.UP_TO_DATE)
+        shell.unlink()
+        self.assertEqual(self.make_plan(env=env, windows=True).launcher_action, install.UPDATE)
         default_win = self.make_plan(windows=True)
         self.assertEqual(default_win.code_dir, self.home / "AppData" / "Local" / "memboard" / "code")
 
@@ -386,7 +399,7 @@ class InstallTests(unittest.TestCase):
             "#!/bin/sh\n"
             "# Created by `memboard install`: runs the installed copy of Memboard.\n"
             'MEMBOARD_COMMAND="%s" PYTHONDONTWRITEBYTECODE=1 exec python3 "%s" "$@"\n'
-            % (self.launcher, self.code_dir / install.BOOT_SCRIPT),
+            % (self.launcher.as_posix(), (self.code_dir / install.BOOT_SCRIPT).as_posix()),
         )
 
     def test_unsafe_characters_in_path_are_rejected(self):
@@ -399,10 +412,15 @@ class InstallTests(unittest.TestCase):
             self.assertFalse((self.root / bad).exists())
             self.assertFalse(self.launcher.exists())
             self.assertFalse((self.home / "Memboard").exists())
-        with self.assertRaises(install.InstallError):
-            install.launcher_script(self.root / "a\\b" / "memboard", self.code_dir, windows=False)
-        with self.assertRaises(install.InstallError):
-            install.launcher_script(self.root / "100%" / "memboard.cmd", self.code_dir, windows=True)
+        if os.name != "nt":
+            # On Windows a backslash is a separator and cannot be part of a folder name.
+            with self.assertRaises(install.InstallError):
+                install.launcher_script(self.root / "a\\b" / "memboard", self.code_dir, windows=False)
+        for bad in ("100%", "with$dollar", "with`tick"):
+            with self.assertRaises(install.InstallError, msg=bad):
+                install.launcher_script(self.root / bad / "memboard.cmd", self.code_dir, windows=True)
+        ok = install.launcher_script(self.root / "Tools (x86) & co!" / "memboard.cmd", self.code_dir, windows=True)
+        self.assertIn("Tools (x86) & co!", ok)
         with self.assertRaises(install.InstallError):
             install.launcher_script(self.launcher, self.root / "two\nlines", windows=False)
 

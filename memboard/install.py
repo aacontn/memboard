@@ -4,7 +4,8 @@ available even when the source checkout lives on an unmounted external drive.
 Handles three concerns:
 1. Memory folder: keep in place, create empty, copy to a new folder, or pull from a shared replica.
 2. Saved location pointer: recorded via `paths.remember`.
-3. Command: a clean copy of the `memboard` package under the user data directory plus a small launcher script.
+3. Command: a clean copy of the `memboard` package under the user data directory plus a small launcher script
+   (on Windows, `memboard.cmd` for cmd.exe and PowerShell plus an `sh` launcher for Git Bash).
 
 `plan()` is strictly read-only. `apply_plan()` executes the plan without ever modifying or deleting an existing
 memory; the only directories it ever removes are its own staging directories (`code.new` and `code.prev`).
@@ -172,34 +173,65 @@ def launcher_path(
     return Path(home) / ".local" / "bin" / "memboard"
 
 
-def launcher_script(launcher: Path, code_dir: Path, windows: Optional[bool] = None) -> str:
-    """Generate the launcher script text, raising `InstallError` if paths contain unquotable characters."""
-    win = _is_windows(windows)
-    unsafe = _UNSAFE_WINDOWS if win else _UNSAFE_POSIX
-    boot = Path(code_dir) / BOOT_SCRIPT
-    for raw in (str(launcher), str(code_dir)):
-        if any(ch in raw for ch in unsafe):
-            raise InstallError(
-                "Cannot install into %s: path contains special characters (quotes, $, %s, backticks, "
-                "or newlines) that cannot be safely embedded in the launcher script. Choose a path without them."
-                % (raw, "%" if win else "backslash")
-            )
-    if win:
-        lines = [
-            "@echo off",
-            "rem Created by memboard install: runs the installed copy of Memboard.",
-            "setlocal",
-            'set "MEMBOARD_COMMAND=%s"' % launcher,
-            'set "PYTHONDONTWRITEBYTECODE=1"',
-            'python "%s" %%*' % boot,
-        ]
-        return "\r\n".join(lines) + "\r\n"
+def _check_embeddable(raw: str, win: bool) -> None:
+    if any(ch in raw for ch in (_UNSAFE_WINDOWS if win else _UNSAFE_POSIX)):
+        raise InstallError(
+            "Cannot install into %s: path contains special characters (quotes, $, %s, backticks, "
+            "or newlines) that cannot be safely embedded in the launcher script. Choose a path without them."
+            % (raw, "%" if win else "backslash")
+        )
+
+
+def _shell_text(launcher: Path, code_dir: Path, python: str) -> str:
+    # `as_posix()` is the identity on macOS/Linux; on Windows it turns `C:\x` into `C:/x`, which Git Bash
+    # reads as the same path and which needs no backslash escaping inside double quotes.
     return (
         "#!/bin/sh\n"
         "# Created by `memboard install`: runs the installed copy of Memboard.\n"
-        'MEMBOARD_COMMAND="%s" PYTHONDONTWRITEBYTECODE=1 exec python3 "%s" "$@"\n'
-        % (launcher, boot)
+        'MEMBOARD_COMMAND="%s" PYTHONDONTWRITEBYTECODE=1 exec %s "%s" "$@"\n'
+        % (Path(launcher).as_posix(), python, (Path(code_dir) / BOOT_SCRIPT).as_posix())
     )
+
+
+def shell_launcher_path(launcher: Path) -> Path:
+    """On Windows, the extensionless `sh` launcher placed next to `memboard.cmd` for Git Bash."""
+    return Path(launcher).with_suffix("")
+
+
+def launcher_script(launcher: Path, code_dir: Path, windows: Optional[bool] = None) -> str:
+    """Generate the launcher script text, raising `InstallError` if paths contain unquotable characters."""
+    win = _is_windows(windows)
+    for raw in (str(launcher), str(code_dir)):
+        # In a Windows path a backslash is only a separator: check the `/` form that the `sh` launcher embeds.
+        _check_embeddable(Path(raw).as_posix() if not win else raw, win)
+    if win:
+        # `set "NAME=value"` and the quoted script path keep `&`, `^`, `(`, `)` and backslashes literal; `%` and `"`
+        # are rejected above, and `!` stays literal because delayed expansion is turned off explicitly.
+        lines = [
+            "@echo off",
+            "rem Created by memboard install: runs the installed copy of Memboard.",
+            "setlocal DisableDelayedExpansion",
+            'set "MEMBOARD_COMMAND=%s"' % launcher,
+            'set "PYTHONDONTWRITEBYTECODE=1"',
+            'python "%s" %%*' % (Path(code_dir) / BOOT_SCRIPT),
+        ]
+        return "\r\n".join(lines) + "\r\n"
+    return _shell_text(launcher, code_dir, "python3")
+
+
+def launcher_files(launcher: Path, code_dir: Path, windows: Optional[bool] = None) -> List[Tuple[Path, str]]:
+    """Every launcher file `install` writes, with its expected text.
+
+    On Windows, `memboard.cmd` serves `cmd.exe` and PowerShell, but Git Bash (where Claude Code runs its shell
+    commands and hooks) does not resolve `.cmd` files by bare name, so an `sh` launcher named `memboard` sits
+    next to it, as npm does with its own shims.
+    """
+    win = _is_windows(windows)
+    files = [(Path(launcher), launcher_script(launcher, code_dir, win))]
+    if win:
+        shell = shell_launcher_path(launcher)
+        files.append((shell, _shell_text(shell, code_dir, "python")))
+    return files
 
 
 def _dir_in_path(folder: Path, home: Path, env: Dict[str, str]) -> bool:
@@ -389,18 +421,18 @@ def plan(
     installed_pkg = code_dir / PACKAGE_NAME
     launcher_action = INSTALL
     try:
-        expected_launcher = launcher_script(launcher, code_dir, win)
+        expected_launchers: Optional[List[Tuple[Path, str]]] = launcher_files(launcher, code_dir, win)
     except InstallError as exc:
-        expected_launcher = None
+        expected_launchers = None
         error = error or str(exc)
     if installed_pkg.is_dir() and _same_path(src, installed_pkg):
         launcher_action = SELF
     elif installed_pkg.is_dir():
         matches = (
-            expected_launcher is not None
+            expected_launchers is not None
             and _package_digests(src) == _package_digests(installed_pkg)
             and _boot_up_to_date(code_dir)
-            and _launcher_up_to_date(launcher, expected_launcher, win)
+            and all(_launcher_up_to_date(path, text, win) for path, text in expected_launchers)
         )
         launcher_action = UP_TO_DATE if matches else UPDATE
 
@@ -677,7 +709,7 @@ def apply_plan(
     launcher_shown = _display_path(p.launcher, home)
     if p.launcher_action in (INSTALL, UPDATE):
         try:
-            script = launcher_script(p.launcher, p.code_dir, win)
+            scripts = launcher_files(p.launcher, p.code_dir, win)
         except InstallError as exc:
             return notes + [str(exc)]
         try:
@@ -688,7 +720,8 @@ def apply_plan(
                 % (_display_path(p.code_dir, home), err)
             ]
         try:
-            _write_launcher(p.launcher, script, win)
+            for path, text in scripts:
+                _write_launcher(path, text, win)
         except OSError as err:
             return notes + [
                 "Could not write launcher at %s (%s); kept previous launcher." % (launcher_shown, err)

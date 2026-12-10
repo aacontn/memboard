@@ -772,6 +772,11 @@ def _detect_indent(text: str):
     return "\t" if m.group(1).startswith("\t") else len(m.group(1))
 
 
+# `os.open` opens in text mode on Windows, where `os.write` would turn every `\n` into `\r\n` (and `\r\n` into
+# `\r\r\n`). Binary mode writes the bytes exactly as given; the flag does not exist, and is not needed, elsewhere.
+O_BINARY = getattr(os, "O_BINARY", 0)
+
+
 def _save_with_backup(fpath: Path, before: bytes, after: bytes) -> Path:
     real = fpath.resolve()
     if real.read_bytes() != before:
@@ -780,7 +785,7 @@ def _save_with_backup(fpath: Path, before: bytes, after: bytes) -> Path:
     backup = real.with_name(real.name + BACKUP_SUFFIX)
     tmp = real.with_name(real.name + ".memboard-new")
     for dest, payload in ((backup, before), (tmp, after)):
-        fd = os.open(str(dest), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, mode)
+        fd = os.open(str(dest), os.O_WRONLY | os.O_CREAT | os.O_TRUNC | O_BINARY, mode)
         try:
             os.write(fd, payload)
         finally:
@@ -832,6 +837,9 @@ def _edit_json(fpath: Path, key_path: Tuple[str, ...], value, remove_from_list: 
     rendered = json.dumps(updated, ensure_ascii=False, indent=_detect_indent(text))
     if text.endswith("\n"):
         rendered += "\n"
+    if "\r\n" in text:
+        # Keep the file's own line endings: `json.dumps` always writes `\n`.
+        rendered = rendered.replace("\n", "\r\n")
     return _save_with_backup(fpath, before, rendered.encode("utf-8"))
 
 

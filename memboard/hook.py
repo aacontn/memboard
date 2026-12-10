@@ -227,27 +227,33 @@ def capture_command_line(command: str, memory: Optional[str] = None, agent: str 
 
 def _build_hook_cmd(command: str, suffix: str, memory: Optional[str], windows: Optional[bool],
                     home: Optional[Path]) -> str:
+    """Build the `sh` command line Claude Code runs for a hook.
+
+    Claude Code runs a hook without a `shell` field through `sh` on every system, Git Bash on Windows, so the line
+    is the same POSIX shell code everywhere. On Windows the backslash is only a path separator, so paths are written with
+    `/`, which Git Bash and Python read as the same path and which needs no escaping inside double quotes.
+    """
     windows = (os.name == "nt") if windows is None else windows
     prog = (command or "").strip()
     if prog.startswith('"') and prog.endswith('"') and len(prog) > 1:
         prog = prog[1:-1]
+    if windows:
+        prog = prog.replace("\\", "/")
+        memory = memory.replace("\\", "/") if memory else memory
     if not prog or any(ch in prog for ch in _UNSAFE_CHARS):
         raise HookError("Cannot build hook command from '%s': pass `--command <path>` without special characters." % prog)
     if memory:
         if any(ch in memory for ch in _UNSAFE_CHARS):
             raise HookError("Memory path contains unsafe shell characters for a hook command.")
         suffix += ' --memory "%s"' % memory
-    is_path = "/" in prog or "\\" in prog or prog.startswith("~")
-    if not is_path:
-        if windows:
-            return prog + suffix
+    if "/" not in prog and not prog.startswith("~"):
         return "command -v %s >/dev/null 2>&1 && %s%s; true" % (prog, prog, suffix)
     if prog.startswith("~/"):
-        prog = str((Path(home) if home is not None else Path.home()) / prog[2:]) if windows else "$HOME/" + prog[2:]
+        prog = (Path(home) if home is not None else Path.home()).joinpath(prog[2:]).as_posix() if windows \
+            else "$HOME/" + prog[2:]
     prog = '"%s"' % prog
-    if windows:
-        return prog + suffix
-    return "test -x %s && %s%s; true" % (prog, prog, suffix)
+    # Git for Windows decides "executable" by extension or a `#!` line, so `-x` would miss a valid launcher there.
+    return "test %s %s && %s%s; true" % ("-f" if windows else "-x", prog, prog, suffix)
 
 
 def _markers_for(event: str) -> Tuple[str, ...]:
@@ -361,7 +367,7 @@ def install(line: str, home: Optional[Path] = None, env: Optional[Mapping[str, s
         data = _read_settings(path)
         if data is None:
             txt = json.dumps({"hooks": {EVENT: [entry]}}, ensure_ascii=False, indent=2) + "\n"
-            fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_EXCL | extensions.O_BINARY, 0o600)
             try:
                 os.write(fd, txt.encode("utf-8"))
             finally:
@@ -393,7 +399,7 @@ def _install_multiple(path: Path, home: Path, event_lines: Dict[str, str]) -> Tu
                 {"hooks": {ev: [_hook_group(ln)] for ev, ln in event_lines.items()}},
                 ensure_ascii=False, indent=2,
             ) + "\n"
-            fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_EXCL | extensions.O_BINARY, 0o600)
             try:
                 os.write(fd, txt.encode("utf-8"))
             finally:

@@ -151,7 +151,8 @@ class LoadTests(unittest.TestCase):
         self.assertNotIn(SECRET, json.dumps(all_p, ensure_ascii=False))
 
     def test_gemini_saved_and_override_prompts_and_extensions(self):
-        write_text(self.home / ".gemini" / "system.md", "You are Gemini.\n")
+        # Bytes, not text mode: on Windows text mode would write `\r\n`, and the size on disk is what is reported.
+        write_text(self.home / ".gemini" / "system.md", "").write_bytes(b"You are Gemini.\n")
         saved = self.get_one(GEMINI, "prompt")
         self.assertEqual((saved["note"], saved["bytes"]), ("Inactive", None))
         active = self.get_one(GEMINI, "prompt", {"GEMINI_SYSTEM_MD": "~/.gemini/system.md"})

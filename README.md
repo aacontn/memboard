@@ -15,7 +15,7 @@ Everything your coding agents learn about you, your projects, and your rules liv
 
 ## Quickstart
 
-Memboard runs on macOS and Linux with Python 3.9 or newer. Windows is not supported yet.
+Memboard runs on macOS, Linux, and Windows with Python 3.9 or newer.
 
 Clone the repository, then three commands get you from zero to a working shared memory:
 
@@ -32,6 +32,8 @@ memboard start --apply
 # 3. Open the local web UI on 127.0.0.1 to inspect pages, review proposals, and edit live
 memboard open
 ```
+
+On Windows, run step 1 as `python bin/memboard install --apply`. It installs `memboard.cmd` for Command Prompt and PowerShell, plus a `memboard` script for Git Bash (where Claude Code runs its commands and hooks), both in `%LOCALAPPDATA%\memboard\bin`; add that folder to your `PATH`.
 
 ## How agents use it
 

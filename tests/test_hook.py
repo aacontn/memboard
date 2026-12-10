@@ -396,7 +396,8 @@ class HookTests(unittest.TestCase):
         self.assertEqual(json.loads(path.read_text(encoding="utf-8")), SETTINGS)
 
         code, out = run_cli("hook", "--command", "memboard", "--memory", str(self.memory), *home_arg)
-        self.assertIn('--memory "%s"' % self.memory, out)
+        # The hook line is `sh` code on every system, so a Windows path is written with `/`.
+        self.assertIn('--memory "%s"' % self.memory.as_posix(), out)
 
         empty_home = self.root / "no-claude"
         empty_home.mkdir()

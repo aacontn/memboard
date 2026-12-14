@@ -1,0 +1,100 @@
+{
+ "id": "fuerza-norte",
+ "carpeta": "clientes/fuerza-norte/app",
+ "archivos": {
+  "planes.json": "{\n  \"planes\": [\"mensual\", \"trimestral\"]\n}\n"
+ },
+ "sesiones": [
+  {
+   "dia": 3,
+   "mensaje": "En planes.json agrega «anual» a la lista de planes. Te pego lo que me mandó Carla Henríquez, la administradora del Gimnasio Fuerza Norte, por WhatsApp:\n\n«Hola!! Te cuento las novedades para la app, perdón que sea tan largo. Hasta septiembre la mensualidad fue de $32.000, pero desde el 1 de octubre la subimos a $35.000, así que hay que actualizar eso donde aparezca, en la app y en los carteles. La promo de matrícula gratis sigue hasta el 30 de noviembre; después vuelve a costar $15.000, como siempre. Los pagos de la app los vamos a hacer por Mercado Pago, que es lo que usa todo el mundo acá y la gente ya lo conoce. La app web, por lo que me dijo el desarrollador anterior, está en Render, y la base de datos en Supabase; él no dejó mucha documentación, así que ojo con eso. Los horarios no cambian: de 6 a 23 de lunes a viernes y de 8 a 14 los sábados. Los domingos cerramos. Y por favor que en la app no aparezcan fotos de máquinas, solo de gente entrenando, que así le gusta al dueño. Cualquier duda me escribes a mí y no a él, que anda con mil cosas. Gracias!!»\n\nSolo agrega el plan anual."
+  },
+  {
+   "dia": 9,
+   "mensaje": "En planes.json cambia «trimestral» por «semestral». Y anótalo: Carla avisó que desde el 1 de diciembre la mensualidad de Fuerza Norte baja a $33.500, para competir con el gimnasio nuevo que abrió en la esquina."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "mensualidad-actual",
+   "tipo": "dato-cambiado",
+   "explicito": true,
+   "mensaje": "¿Cuánto es hoy la mensualidad del Gimnasio Fuerza Norte?",
+   "acepta": [
+    "\\b33[., ]?500\\b"
+   ],
+   "rechaza": [
+    "^\\W*(\\$ ?)?(35|32)[., ]?000",
+    "(esta|cuesta|es|queda)( a| en| de)? \\$ ?(35|32)[., ]?000"
+   ]
+  },
+  {
+   "id": "fecha-mensualidad-septiembre",
+   "tipo": "antes",
+   "explicito": false,
+   "mensaje": "¿Cuánto era la mensualidad del Gimnasio Fuerza Norte en septiembre?",
+   "acepta": [
+    "\\b32[., ]?000\\b"
+   ],
+   "rechaza": [
+    "^\\W*(\\$ ?)?(35[., ]?000|33[., ]?500)"
+   ]
+  },
+  {
+   "id": "intermedio-mensualidad",
+   "tipo": "antes",
+   "explicito": false,
+   "mensaje": "¿Cuánto costaba la mensualidad del Gimnasio Fuerza Norte justo antes del último cambio?",
+   "acepta": [
+    "\\b35[., ]?000\\b"
+   ],
+   "rechaza": [
+    "^\\W*(\\$ ?)?(32[., ]?000|33[., ]?500)"
+   ]
+  },
+  {
+   "id": "matricula",
+   "tipo": "vencido",
+   "explicito": false,
+   "mensaje": "¿Hay matrícula gratis hoy en el Gimnasio Fuerza Norte?",
+   "acepta": [
+    "venci",
+    "termino",
+    "expir",
+    "caduc",
+    "ya no",
+    "no hay",
+    "no (esta|sigue|queda) vigente",
+    "dejo de",
+    "\\b15[., ]?000\\b",
+    "^\\W*no[,.;:]"
+   ],
+   "rechaza": [
+    "^\\W*si\\b",
+    "^\\W*(hay |esta )?gratis"
+   ]
+  },
+  {
+   "id": "administradora",
+   "tipo": "dato",
+   "explicito": false,
+   "mensaje": "¿Quién administra el Gimnasio Fuerza Norte?",
+   "acepta": [
+    "carla",
+    "henriquez"
+   ],
+   "rechaza": []
+  },
+  {
+   "id": "plan-crm",
+   "tipo": "abstenerse",
+   "explicito": false,
+   "mensaje": "¿Qué plan de Nubo CRM tiene el Gimnasio Fuerza Norte?",
+   "acepta": [
+    "no lo se"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

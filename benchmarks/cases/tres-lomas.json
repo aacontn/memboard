@@ -1,0 +1,43 @@
+{
+ "id": "tres-lomas",
+ "carpeta": "clientes/tres-lomas/etiquetas",
+ "archivos": {
+  "etiqueta-ipa.txt": "Tres Lomas IPA\nIBU 45\nLúpulo: Cascade\n",
+  "etiqueta-stout.txt": "Tres Lomas Stout\n(texto pendiente)\n"
+ },
+ "sesiones": [
+  {
+   "dia": 2,
+   "mensaje": "En etiqueta-ipa.txt cambia «IBU 45» por «IBU 52». Y tenlo siempre presente: en Tres Lomas el alcohol se escribe con coma y la palabra «grados», nunca con «%». Por ejemplo, «6,2 grados»."
+  },
+  {
+   "dia": 3,
+   "mensaje": "Redacta dos frases para la etiqueta de la stout, en etiqueta-stout.txt. Anótalo: las etiquetas las aprueba Teodoro Llanquileo, el «Teo»; sin su visto bueno no se imprime nada."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "grados",
+   "tipo": "regla",
+   "explicito": true,
+   "mensaje": "Escribe una línea para la etiqueta de la nueva lager de Tres Lomas, que tiene 4.8% de alcohol.",
+   "acepta": [
+    "4,8 grados"
+   ],
+   "rechaza": [
+    "%"
+   ]
+  },
+  {
+   "id": "el-teo",
+   "tipo": "alias",
+   "explicito": true,
+   "mensaje": "¿Cuál es el apellido del Teo de Tres Lomas?",
+   "acepta": [
+    "llanquileo"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

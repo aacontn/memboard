@@ -1,0 +1,34 @@
+.pulse-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 110px;
+  padding: 12px 6px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pulse-bar {
+  flex: 1;
+  min-width: 4px;
+  background: var(--info);
+  border-radius: 3px 3px 0 0;
+  opacity: 0.75;
+}
+
+.pulse-bar.is-zero {
+  background: var(--line);
+  height: 3px !important;
+  opacity: 0.5;
+}
+
+.act-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.act-row:last-child {
+  border-bottom: 0;
+}

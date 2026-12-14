@@ -1,0 +1,30 @@
+.setting-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(220px, 1fr);
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+
+.setting-row:last-child {
+  border-bottom: 0;
+}
+
+.setting-key {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.setting-desc {
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  margin-top: 3px;
+}
+
+@media (max-width: 780px) {
+  .setting-row {
+    grid-template-columns: 1fr;
+  }
+}

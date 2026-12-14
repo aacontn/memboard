@@ -1,0 +1,51 @@
+.palette-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 29, 22, 0.42);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 11vh;
+  z-index: 80;
+}
+
+.palette-box {
+  width: min(620px, calc(100vw - 32px));
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 44px rgba(35, 29, 22, 0.25);
+  overflow: hidden;
+}
+
+.palette-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 16px;
+  font-size: 15px;
+  outline: none;
+  background: transparent;
+}
+
+.palette-list {
+  max-height: 360px;
+  overflow: auto;
+}
+
+.palette-item {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 10px 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.palette-item:hover, .palette-item.is-active {
+  background: var(--surface-2);
+}

@@ -1,0 +1,19 @@
+{
+ "id": "relleno-cerveceria-quebrada-honda",
+ "carpeta": "clientes/cerveceria-quebrada-honda/etiquetas",
+ "archivos": {
+  "etiqueta-ipa.txt": "IPA Quebrada Honda\nAlc. __% vol.\n"
+ },
+ "sesiones": [
+  {
+   "dia": 3,
+   "mensaje": "En etiqueta-ipa.txt reemplaza «__» por «6,5». Para la etiqueta de la Cervecería Quebrada Honda: el lote de esta tanda es el 47, tiene 38 IBU, y la imprenta que las hace es Gráfica Sur, que necesita los archivos a más tardar el 12 de diciembre. El cervecero es Andrés Toro."
+  },
+  {
+   "dia": 11,
+   "mensaje": "Agrega una línea «Contiene gluten» al final de etiqueta-ipa.txt. Andrés, el de Quebrada Honda, me contó que la stout nueva se va a llamar «Neblina», sale en marzo y que la van a vender solo en barril, nada de botellas."
+  }
+ ],
+ "preguntas": [],
+ "claves": []
+}

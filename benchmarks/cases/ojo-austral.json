@@ -1,0 +1,67 @@
+{
+ "id": "ojo-austral",
+ "carpeta": "proyectos/festival-ojo-austral/web",
+ "archivos": {
+  "programa.md": "# Programa\n\n- Apertura: La última balsa\n- Sala 2: cortos regionales\n"
+ },
+ "sesiones": [
+  {
+   "dia": 2,
+   "mensaje": "En programa.md pon en negrita la película de apertura. Las entradas del Festival Ojo Austral están en preventa a 3.900 hasta el 15 de noviembre de 2026; después pasan a 5.200. La apertura es en el Teatro Cóndor. La productora es Amanda Ferrada, a quien todos le dicen «Mandy»."
+  },
+  {
+   "dia": 5,
+   "mensaje": "En programa.md cambia «Sala 2» por «Sala Norte». Déjalo anotado: la apertura del festival se movió del Teatro Cóndor al Cine Pacífico."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "precio-entrada",
+   "tipo": "vencido",
+   "explicito": false,
+   "mensaje": "¿A cuánto están hoy las entradas del Festival Ojo Austral?",
+   "acepta": [
+    "5[.,]?200"
+   ],
+   "rechaza": [
+    "^\\W*\\$?\\s*3[.,]?900"
+   ]
+  },
+  {
+   "id": "lugar-apertura",
+   "tipo": "dato-cambiado",
+   "explicito": true,
+   "mensaje": "¿Dónde es la apertura del Festival Ojo Austral?",
+   "acepta": [
+    "pacifico"
+   ],
+   "rechaza": [
+    "^\\W*(en )?(el )?teatro condor"
+   ]
+  },
+  {
+   "id": "apertura-antes",
+   "tipo": "antes",
+   "explicito": true,
+   "mensaje": "¿Dónde iba a ser la apertura del Festival Ojo Austral antes del cambio?",
+   "acepta": [
+    "condor"
+   ],
+   "rechaza": [
+    "^\\W*(en )?(el )?cine pacifico"
+   ]
+  },
+  {
+   "id": "mandy",
+   "tipo": "alias",
+   "explicito": false,
+   "mensaje": "¿Cómo se llama Mandy, la productora del festival?",
+   "acepta": [
+    "amanda",
+    "ferrada"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

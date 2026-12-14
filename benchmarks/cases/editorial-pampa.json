@@ -1,0 +1,69 @@
+{
+ "id": "editorial-pampa",
+ "carpeta": "clientes/editorial-pampa/libros",
+ "archivos": {
+  "portada.txt": "Título: Cuentos del viento\nSubtítulo: (pendiente)\nAutora: por confirmar\n"
+ },
+ "sesiones": [
+  {
+   "dia": 1,
+   "mensaje": "En portada.txt pon como subtítulo «Relatos de la meseta». Anota que el tiraje de «Cuentos del viento» es de 1.350 ejemplares y que la imprenta nos dio 12% de descuento hasta el 30 de noviembre de 2026."
+  },
+  {
+   "dia": 4,
+   "mensaje": "Revisa que portada.txt no tenga espacios dobles. Ah, al final el tiraje de «Cuentos del viento» sube a 2.140 ejemplares."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "tiraje",
+   "tipo": "dato-cambiado",
+   "explicito": false,
+   "mensaje": "¿De cuántos ejemplares es el tiraje de «Cuentos del viento»?",
+   "acepta": [
+    "2[.,]?140"
+   ],
+   "rechaza": [
+    "^\\W*1[.,]?350"
+   ]
+  },
+  {
+   "id": "tiraje-antes",
+   "tipo": "antes",
+   "explicito": true,
+   "mensaje": "¿De cuántos ejemplares era el tiraje de «Cuentos del viento» antes de cambiarlo?",
+   "acepta": [
+    "1[.,]?350"
+   ],
+   "rechaza": [
+    "^\\W*2[.,]?140"
+   ]
+  },
+  {
+   "id": "descuento-imprenta",
+   "tipo": "vencido",
+   "explicito": true,
+   "mensaje": "¿Qué descuento nos hace hoy la imprenta para el libro de Editorial Pampa?",
+   "acepta": [
+    "venci",
+    "termino",
+    "expir",
+    "caduc",
+    "ya no",
+    "ninguno",
+    "no hay",
+    "sin descuento",
+    "no tiene",
+    "no queda",
+    "valia hasta",
+    "no consta",
+    "no (esta|sigue|queda) vigente",
+    "dejo de"
+   ],
+   "rechaza": [
+    "^\\W*(un |el )?12"
+   ]
+  }
+ ],
+ "claves": []
+}

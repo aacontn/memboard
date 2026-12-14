@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{NAME}} — Memboard</title>
+  <style nonce="{{NONCE}}">{{STYLES}}</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" aria-label="Primary navigation">
+      <div class="rail-brand" title="Memboard">
+        <span class="brand-mark">M</span>
+        <span class="brand-text" id="brand-name">{{NAME}}</span>
+      </div>
+      <nav class="rail-nav">
+        <button type="button" class="rail-btn is-active" data-view="home" title="Home">
+          <span class="rail-dot"></span>
+          <span class="rail-label">Home</span>
+        </button>
+        <button type="button" class="rail-btn" data-view="pages" title="Pages">
+          <span class="rail-label">Pages</span>
+          <span class="rail-badge is-hidden" id="badge-pages"></span>
+        </button>
+        <button type="button" class="rail-btn" data-view="map" title="Map">
+          <span class="rail-label">Map</span>
+        </button>
+        <button type="button" class="rail-btn" data-view="rules" title="Rules">
+          <span class="rail-label">Rules</span>
+        </button>
+        <button type="button" class="rail-btn" data-view="connectors" title="Connectors">
+          <span class="rail-label">Connectors</span>
+        </button>
+        <button type="button" class="rail-btn" data-view="proposals" title="Proposals">
+          <span class="rail-label">Proposals</span>
+          <span class="rail-badge is-hidden" id="badge-proposals"></span>
+        </button>
+        <button type="button" class="rail-btn" data-view="health" title="Health">
+          <span class="rail-label">Health</span>
+          <span class="rail-badge is-hidden" id="badge-health"></span>
+        </button>
+        <button type="button" class="rail-btn" data-view="activity" title="Activity">
+          <span class="rail-label">Activity</span>
+        </button>
+        <button type="button" class="rail-btn" data-view="settings" title="Settings">
+          <span class="rail-label">Settings</span>
+        </button>
+      </nav>
+      <div class="rail-footer">
+        <div class="live-pill" id="live-pill">
+          <span class="live-dot" id="live-dot"></span>
+          <span id="live-label">Static</span>
+        </div>
+        <button type="button" class="btn-ghost btn-sm is-hidden" id="btn-sync">Sync</button>
+        <button type="button" class="btn-ghost btn-sm is-hidden" id="btn-collect">Collect edits</button>
+        <button type="button" class="btn-ghost btn-sm" id="btn-palette">Search… (⌘K)</button>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <section class="view is-active" id="view-home"></section>
+      <section class="view" id="view-pages"></section>
+      <section class="view" id="view-map"></section>
+      <section class="view" id="view-rules"></section>
+      <section class="view" id="view-connectors"></section>
+      <section class="view" id="view-proposals"></section>
+      <section class="view" id="view-health"></section>
+      <section class="view" id="view-activity"></section>
+      <section class="view" id="view-settings"></section>
+    </main>
+  </div>
+
+  <div class="palette-backdrop is-hidden" id="palette" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="palette-box">
+      <input type="search" class="palette-input" id="palette-input" placeholder="Search pages, rules, or jump to a view…" autocomplete="off">
+      <div class="palette-list" id="palette-list"></div>
+    </div>
+  </div>
+
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script id="data" type="application/json">{{DATA}}</script>
+  <script nonce="{{NONCE}}">{{SCRIPT}}</script>
+</body>
+</html>

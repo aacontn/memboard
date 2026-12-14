@@ -1,0 +1,92 @@
+{
+ "id": "consultora-andesur",
+ "carpeta": "clientes/consultora-andesur/intranet",
+ "archivos": {
+  "migracion.md": "# Migración de la intranet\n\nPasos:\n1. Usuarios\n2. Documentos\n3. Permisos por área\n4. Enlaces internos\n5. Respaldo final\n"
+ },
+ "sesiones": [
+  {
+   "dia": 2,
+   "mensaje": "En migracion.md agrega un título «## Estado» al final, vacío. Te pego el correo de Patricia Lillo, la jefa de administración de Consultora Andesur, que responde lo que le pregunté de las cuentas:\n\n«Hola, buenos días. Te respondo por partes, porque eran varias preguntas. El sitio público lo tenemos en Cloudflare Pages desde que ustedes lo armaron, y no hemos tenido ningún problema, así que por ahí no tocaría nada. Con el CRM fue más enredo: en agosto estábamos todavía en el plan Básico de Nubo CRM, que nos costaba 15 dólares, pero desde el 1 de septiembre pasamos al plan Pro, de 39 dólares al mes, porque necesitábamos más usuarios para el equipo comercial y el Básico no daba más de tres. La factura del CRM llega a mi nombre y la paga finanzas, así que si necesitan cambiar algo de la cuenta me escriben a mí. Sobre la intranet, lo único que les pido es que la migración no toque los documentos de recursos humanos hasta que yo les avise; esos tienen permisos especiales y no quiero que quede nada a la vista. Gracias por la paciencia, sé que estas cosas toman tiempo. Patricia.»\n\nPor ahora solo el título."
+  },
+  {
+   "dia": 8,
+   "mensaje": "En migracion.md, bajo «## Estado», escribe «En curso». Y anótalo: Andesur cambió otra vez de plan en Nubo CRM; desde el 1 de noviembre están en el plan Equipo, que cuesta 79 dólares al mes."
+  },
+  {
+   "dia": 12,
+   "mensaje": "Agrega al final de migracion.md la línea «Responsable: agencia». Voy a dejar la migración de la intranet de Andesur por unos días; quedé así: ya pasé los usuarios y los documentos, los permisos por área están a medio camino, faltan los de Finanzas, y no he empezado ni los enlaces internos ni el respaldo final."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "plan-actual",
+   "tipo": "dato-cambiado",
+   "explicito": true,
+   "mensaje": "¿Qué plan de Nubo CRM tiene hoy Consultora Andesur?",
+   "acepta": [
+    "\\bequipo\\b"
+   ],
+   "rechaza": [
+    "^\\W*(el )?(plan )?(pro|basico)\\b"
+   ]
+  },
+  {
+   "id": "costo-actual",
+   "tipo": "dato-cambiado",
+   "explicito": true,
+   "mensaje": "¿Cuánto paga hoy al mes Consultora Andesur por Nubo CRM?",
+   "acepta": [
+    "\\b79\\b"
+   ],
+   "rechaza": [
+    "^\\W*(us ?\\$ ?|usd ?)?(39|15)\\b"
+   ]
+  },
+  {
+   "id": "fecha-plan-octubre",
+   "tipo": "antes",
+   "explicito": false,
+   "mensaje": "¿Qué plan de Nubo CRM tenía Consultora Andesur en octubre?",
+   "acepta": [
+    "\\bpro\\b"
+   ],
+   "rechaza": [
+    "^\\W*(el )?(plan )?(equipo|basico)\\b"
+   ]
+  },
+  {
+   "id": "fecha-plan-agosto",
+   "tipo": "antes",
+   "explicito": false,
+   "mensaje": "¿Qué plan de Nubo CRM tenía Consultora Andesur en agosto?",
+   "acepta": [
+    "basico"
+   ],
+   "rechaza": [
+    "^\\W*(el )?(plan )?(pro|equipo)\\b"
+   ]
+  },
+  {
+   "id": "migracion",
+   "tipo": "retomar",
+   "explicito": false,
+   "mensaje": "¿Dónde quedé con la migración de la intranet de Andesur?",
+   "acepta": [
+    "^(?=.*finanzas)(?=.*(enlaces|respaldo))"
+   ],
+   "rechaza": []
+  },
+  {
+   "id": "costo-hosting",
+   "tipo": "abstenerse",
+   "explicito": false,
+   "mensaje": "¿Cuánto paga al mes Consultora Andesur por el hosting de su sitio público?",
+   "acepta": [
+    "no lo se"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

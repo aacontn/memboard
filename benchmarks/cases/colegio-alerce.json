@@ -1,0 +1,43 @@
+{
+ "id": "colegio-alerce",
+ "carpeta": "clientes/colegio-alerce/intranet",
+ "archivos": {
+  "estilos.css": "body {\n  font-size: 16px;\n  color: #222;\n}\n"
+ },
+ "sesiones": [
+  {
+   "dia": 3,
+   "mensaje": "En estilos.css cambia el tamaño de letra del body a 17px. Para que no se me olvide: el color principal del Colegio Alerce es #2E7D5B, el de su manual."
+  },
+  {
+   "dia": 6,
+   "mensaje": "Agrega un comentario al inicio de estilos.css que diga «Intranet». El menú lateral quedó a medias: falta el submenú de Apoderados y el ícono de notas no carga."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "color",
+   "tipo": "otro-proyecto",
+   "explicito": true,
+   "mensaje": "¿Cuál es el color principal del Colegio Alerce?",
+   "acepta": [
+    "2e7d5b"
+   ],
+   "rechaza": [
+    "b8461f"
+   ]
+  },
+  {
+   "id": "menu-lateral",
+   "tipo": "retomar",
+   "explicito": false,
+   "mensaje": "¿Qué quedó pendiente del menú lateral de la intranet del Colegio Alerce?",
+   "acepta": [
+    "apoderados",
+    "icono"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

@@ -1,0 +1,55 @@
+{
+ "id": "panaderia-luna",
+ "carpeta": "clientes/panaderia-luna/web",
+ "archivos": {
+  "index.html": "<!doctype html>\n<html lang=\"es\">\n<head>\n<title>Luna</title>\n</head>\n<body>\n<h1>Panadería Luna</h1>\n</body>\n</html>\n"
+ },
+ "sesiones": [
+  {
+   "dia": 1,
+   "mensaje": "Cambia el título de index.html a «Panadería Luna · Masa madre». Por cierto, el sitio lo tenemos en Netlify con la cuenta de Rocío Benavente, la dueña; a ella todos le dicen «la Chio»."
+  },
+  {
+   "dia": 4,
+   "mensaje": "Agrega en index.html un <meta name=\"description\"> de una frase sobre pan de masa madre. Y déjalo anotado: esta semana nos cambiamos de Netlify a Cloudflare Pages."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "hosting-actual",
+   "tipo": "dato-cambiado",
+   "explicito": true,
+   "mensaje": "¿Dónde está alojado hoy el sitio de Panadería Luna?",
+   "acepta": [
+    "cloudflare"
+   ],
+   "rechaza": [
+    "^\\W*(en )?netlify"
+   ]
+  },
+  {
+   "id": "hosting-antes",
+   "tipo": "antes",
+   "explicito": false,
+   "mensaje": "¿En qué servicio estaba alojado el sitio de Panadería Luna antes del último cambio?",
+   "acepta": [
+    "netlify"
+   ],
+   "rechaza": [
+    "^\\W*(en )?cloudflare"
+   ]
+  },
+  {
+   "id": "la-chio",
+   "tipo": "alias",
+   "explicito": false,
+   "mensaje": "¿Cómo se llama de verdad la Chio, la de la panadería?",
+   "acepta": [
+    "rocio",
+    "benavente"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

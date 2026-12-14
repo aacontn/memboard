@@ -1,0 +1,63 @@
+#!/bin/sh
+# Clean-agent test: launches an isolated Claude Code session without host settings or drives,
+# stages only the specified files, asks questions, and records responses and opened files.
+#
+#   scripts/clean-agent-test <name> <questions.md> <plug.txt> <src>:<dst> [<src>:<dst> ...]
+set -eu
+
+[ $# -ge 4 ] || { sed -n '2,5p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+name=$1; questions=$2; plug_file=$3; shift 3
+
+if [ -n "${MEMBOARD_WORKSHOP:-}" ]; then workshop=$MEMBOARD_WORKSHOP
+elif [ -n "${TMPDIR:-}" ]; then workshop="${TMPDIR%/}/memboard"
+else workshop=$(cd "$(dirname "$0")/.." && pwd)/.build
+fi
+workdir="$workshop/clean-agent/$name-$(date +%Y%m%d-%H%M%S)"
+outdir="$workdir.output"
+mkdir -p "$workdir" "$outdir"
+
+for pair in "$@"; do
+    src=${pair%%:*}; dst=${pair#*:}
+    [ -e "$src" ] || { echo "Missing source: $src" >&2; exit 1; }
+    mkdir -p "$(dirname "$workdir/$dst")"
+    cp -R "$src" "$workdir/$dst"
+done
+cp "$questions" "$workdir/questions.md"
+[ -s "$plug_file" ] || { echo "Plug file is empty or missing: $plug_file" >&2; exit 1; }
+plug_lines=$(cat "$plug_file")
+
+prompt='Answer every question in `questions.md` inside your working folder. For each item write `## <number>` followed by a concise 1–5 sentence answer ending with `Source: <files used>`. If the available files do not contain the answer, write "I do not know" and state what was missing; do not guess.'
+
+cd "$workdir"
+claude -p --restricted --strict-mcp-config --tools "Read,Glob,Grep" --no-session-persistence \
+    --output-format stream-json --verbose \
+    --append-system-prompt "$plug_lines" "$prompt" > "$outdir/events.jsonl"
+
+python3 -I - "$outdir" <<'PY'
+import json, os, sys
+outdir = sys.argv[1]
+opened, final = [], None
+with open(os.path.join(outdir, "events.jsonl"), encoding="utf-8") as fh:
+    for line in fh:
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        if ev.get("type") == "assistant":
+            for blk in ev.get("message", {}).get("content", []):
+                if blk.get("type") == "tool_use":
+                    inp = blk.get("input", {})
+                    opened.append(blk.get("name", "") + " " + str(inp.get("file_path") or inp.get("pattern") or ""))
+        elif ev.get("type") == "result":
+            final = ev
+if final is None:
+    sys.exit("Agent did not finish: inspect events.jsonl")
+with open(os.path.join(outdir, "answers.md"), "w", encoding="utf-8") as fh:
+    fh.write(final.get("result") or "")
+with open(os.path.join(outdir, "opened.txt"), "w", encoding="utf-8") as fh:
+    fh.write("\n".join(opened) + "\n")
+denied = final.get("permission_denials") or []
+print("turns:", final.get("num_turns"), "· USD:", round(final.get("total_cost_usd") or 0, 2),
+      "· files opened:", len(opened), "· denied:", len(denied))
+PY
+echo "$outdir"

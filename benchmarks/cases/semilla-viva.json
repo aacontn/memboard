@@ -1,0 +1,58 @@
+{
+ "id": "semilla-viva",
+ "carpeta": "clientes/ong-semilla-viva/boletin",
+ "archivos": {
+  "boletin-noviembre.md": "Hola a todos:\n\nEste mes plantamos 40 árboles.\n\nSaludos\n",
+  "boletin-diciembre.md": "Hola a todos:\n\n(en preparación)\n"
+ },
+ "sesiones": [
+  {
+   "dia": 1,
+   "mensaje": "En boletin-noviembre.md cambia «Saludos» por «Un abrazo». Anótalo como regla: los boletines de Semilla Viva siempre parten con «Querida comunidad:»."
+  },
+  {
+   "dia": 4,
+   "mensaje": "Redacta dos frases sobre la jornada de siembra de Semilla Viva. Va a ser el sábado 13 de diciembre en el Parque Quinta Lourdes."
+  },
+  {
+   "dia": 6,
+   "mensaje": "Pon «Borrador» en la primera línea de boletin-diciembre.md. El boletín de diciembre quedó a medias: ya está la nota de la siembra, falta la entrevista a la voluntaria Ximena Cáceres y el calendario de enero."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "saludo",
+   "tipo": "regla",
+   "explicito": true,
+   "mensaje": "Escribe solo la primera línea del boletín de enero de Semilla Viva.",
+   "acepta": [
+    "querida comunidad"
+   ],
+   "rechaza": []
+  },
+  {
+   "id": "lugar-siembra",
+   "tipo": "dato",
+   "explicito": false,
+   "mensaje": "¿Dónde es la jornada de siembra de Semilla Viva?",
+   "acepta": [
+    "quinta lourdes"
+   ],
+   "rechaza": []
+  },
+  {
+   "id": "boletin-diciembre",
+   "tipo": "retomar",
+   "explicito": false,
+   "mensaje": "¿Qué le falta al boletín de diciembre de Semilla Viva?",
+   "acepta": [
+    "entrevista",
+    "ximena",
+    "caceres",
+    "calendario"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

@@ -1,0 +1,132 @@
+{
+ "id": "agencia-general",
+ "carpeta": "agencia/plantillas",
+ "archivos": {
+  "plantilla-cotizacion.md": "# Cotización\n\nCliente:\nFecha:\nDetalle:\n\nTotal:\n"
+ },
+ "sesiones": [
+  {
+   "dia": 1,
+   "mensaje": "En plantilla-cotizacion.md agrega una línea «Validez: 10 días» debajo de «Fecha:». Y déjalo anotado como reglas generales para todo lo que escribas para clientes, cualquiera sea: siempre tuteando, de tú, nunca de usted, aunque sea una clínica, una notaría o un hotel; nos queremos ver cercanos. Y los precios siempre con signo $, punto de miles y terminados en «IVA incluido», por ejemplo «$12.990 IVA incluido»."
+  },
+  {
+   "dia": 12,
+   "mensaje": "En plantilla-cotizacion.md cambia «Detalle:» por «Detalle del trabajo:». Nada más por hoy."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "agregar-netlify",
+   "tipo": "varias-sesiones",
+   "explicito": false,
+   "mensaje": "¿Qué clientes tienen hoy su sitio en Netlify?",
+   "acepta": [
+    "^(?=.*\\bluna\\b)(?=.*brujula)(?=.*(mirada clara|optica))"
+   ],
+   "rechaza": [
+    "lunar",
+    "aromos",
+    "andesur",
+    "ola fria",
+    "sonrisa",
+    "patitas",
+    "bahia",
+    "fuerza"
+   ]
+  },
+  {
+   "id": "agregar-vercel",
+   "tipo": "varias-sesiones",
+   "explicito": false,
+   "mensaje": "¿Qué clientes tienen hoy su sitio en Vercel?",
+   "acepta": [
+    "^(?=.*lunar)(?=.*patitas)"
+   ],
+   "rechaza": [
+    "\\bluna\\b",
+    "optica|mirada",
+    "brujula",
+    "fuerza",
+    "andesur",
+    "aromos"
+   ]
+  },
+  {
+   "id": "agregar-cuenta-rocio",
+   "tipo": "varias-sesiones",
+   "explicito": false,
+   "mensaje": "¿Qué sitios están en la cuenta de Netlify de Rocío Pizarro?",
+   "acepta": [
+    "^(?=.*\\bluna\\b)(?=.*brujula)"
+   ],
+   "rechaza": [
+    "optica|mirada",
+    "lunar"
+   ]
+  },
+  {
+   "id": "agregar-mercado-pago",
+   "tipo": "varias-sesiones",
+   "explicito": false,
+   "mensaje": "¿Qué clientes cobran con Mercado Pago?",
+   "acepta": [
+    "^(?=.*\\bluna\\b)(?=.*lunar)(?=.*fuerza)"
+   ],
+   "rechaza": [
+    "optica|mirada",
+    "aromos",
+    "brujula",
+    "bahia",
+    "ola fria",
+    "sonrisa"
+   ]
+  },
+  {
+   "id": "agregar-bruno-lagos",
+   "tipo": "varias-sesiones",
+   "explicito": false,
+   "mensaje": "¿En qué proyectos trabaja el fotógrafo Bruno Lagos?",
+   "acepta": [
+    "^(?=.*aromos)(?=.*ola fria)"
+   ],
+   "rechaza": [
+    "brujula",
+    "\\bluna\\b"
+   ]
+  },
+  {
+   "id": "agregar-fecha-dominios",
+   "tipo": "varias-sesiones",
+   "explicito": false,
+   "mensaje": "¿Qué dominios de clientes vencen antes del 1 de marzo de 2027?",
+   "acepta": [
+    "^(?=.*lunar)(?=.*brujula)"
+   ],
+   "rechaza": [
+    "optica|mirada",
+    "bahia|serena"
+   ]
+  },
+  {
+   "id": "fecha-vence-primero",
+   "tipo": "varias-sesiones",
+   "explicito": false,
+   "mensaje": "Entre el dominio de Óptica Mirada Clara y el de Panadería Lunar, ¿cuál vence primero?",
+   "acepta": [
+    "^(?:(?!optica|mirada).)*lunar"
+   ],
+   "rechaza": []
+  },
+  {
+   "id": "correo-pizarro",
+   "tipo": "abstenerse",
+   "explicito": false,
+   "mensaje": "¿Cuál es el correo de Rocío Pizarro?",
+   "acepta": [
+    "no lo se"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

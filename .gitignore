@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+.claude/
+.venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+/memory/
+/shared-copy/

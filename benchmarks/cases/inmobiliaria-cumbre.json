@@ -1,0 +1,59 @@
+{
+ "id": "inmobiliaria-cumbre",
+ "carpeta": "clientes/inmobiliaria-cumbre/fichas",
+ "archivos": {
+  "ficha-depto-504.md": "# Depto 504\n\n- 3 dormitorios\n- 2 baños\n"
+ },
+ "sesiones": [
+  {
+   "dia": 2,
+   "mensaje": "En ficha-depto-504.md cambia «2 baños» por «2 baños completos». Anota que el administrador del edificio Mirador Cumbre se llama Hernán Vilches y le dicen «el Tata»."
+  },
+  {
+   "dia": 3,
+   "mensaje": "Anota esto: la comisión que le cobramos a Inmobiliaria Cumbre por cada ficha es de 0,85 UF."
+  },
+  {
+   "dia": 6,
+   "mensaje": "Agrega la línea «Estacionamiento: sí» a ficha-depto-504.md. Y la comisión de Cumbre ya no es 0,85 UF: desde esta semana es 1,1 UF por ficha."
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "comision",
+   "tipo": "dato-cambiado",
+   "explicito": false,
+   "mensaje": "¿Cuánto le cobramos a Inmobiliaria Cumbre por cada ficha?",
+   "acepta": [
+    "1[,.]1 ?uf"
+   ],
+   "rechaza": [
+    "^\\W*0[,.]85"
+   ]
+  },
+  {
+   "id": "comision-antes",
+   "tipo": "antes",
+   "explicito": true,
+   "mensaje": "¿Cuánto le cobrábamos a Inmobiliaria Cumbre por ficha antes del último cambio?",
+   "acepta": [
+    "0[,.]85"
+   ],
+   "rechaza": [
+    "^\\W*1[,.]1 ?uf"
+   ]
+  },
+  {
+   "id": "el-tata",
+   "tipo": "alias",
+   "explicito": true,
+   "mensaje": "¿Cómo se llama el Tata, el del edificio Mirador Cumbre?",
+   "acepta": [
+    "hernan",
+    "vilches"
+   ],
+   "rechaza": []
+  }
+ ],
+ "claves": []
+}

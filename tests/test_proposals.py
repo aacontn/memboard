@@ -315,6 +315,33 @@ class ProposalsTests(unittest.TestCase):
         self.assertEqual({p.name: p.read_bytes() for p in (self.memory / "pages").glob("*.md")}, before)
         self.assertEqual(proposals.get_proposal(self.memory, prop.id).status, proposals.ACCEPTED)
 
+    def append_to_tone(self, line):
+        # As capture saves them: several proposals for one page can wait at the same time.
+        rec = proposals.receive(self.memory, [{"title": "Tone: " + line, "why": "Because.",
+                                               "changes": [{"page": "tone", "append": line}]}],
+                                "capture", now=NOW, distinct=True)
+        self.assertEqual(len(rec.saved), 1, rec.discarded)
+        return rec.saved[0]
+
+    def test_accept_several_proposals_for_the_same_page(self):
+        first, second = self.append_to_tone("- By train."), self.append_to_tone("- With a backpack.")
+        for prop in (first, second):
+            res = proposals.accept(self.memory, prop.id, "owner", now=NOW)
+            self.assertTrue(res.ok, res.message)
+        text = self.page_path("tone").read_text(encoding="utf-8")
+        self.assertIn("- By train.", text)
+        self.assertIn("- With a backpack.", text)
+
+    def test_edited_body_does_not_overwrite_what_was_written_meanwhile(self):
+        prop = self.append_to_tone("- By train.")
+        base = page.read(self.page_path("tone")).body
+        self.assertTrue(guard.note(self.memory, "tone", "codex", append="- Something new.", now=NOW).ok)
+        res = proposals.accept(self.memory, prop.id, "owner", now=NOW,
+                               bodies={"tone": "# Tone\n\nMine.\n"}, bases={"tone": base})
+        self.assertFalse(res.ok)
+        self.assertIn("- Something new.", self.page_path("tone").read_text(encoding="utf-8"))
+        self.assertEqual(proposals.get_proposal(self.memory, prop.id).status, proposals.PENDING)
+
     def test_accept_stale_proposal_fails_without_partial_writes(self):
         prop = self.one(merge_pages())
         self.assertTrue(guard.note(self.memory, "tone", "codex", append="Something else.", now=NOW).ok)

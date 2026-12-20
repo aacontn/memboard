@@ -581,8 +581,13 @@ def _accept(
     now: Optional[datetime] = None,
     option: Optional[int] = None,
     bodies: Optional[Dict[str, str]] = None,
+    bases: Optional[Dict[str, str]] = None,
 ) -> Result:
-    """Apply a pending proposal atomically change-by-change via `guard.note`, rolling back on failure."""
+    """Apply a pending proposal atomically change-by-change via `guard.note`, rolling back on failure.
+
+    `bodies` holds what the person corrected before applying: per page, the body to write instead of the proposed
+    one. `bases` holds the body they were looking at while correcting it: if the page changed meanwhile, nothing is
+    overwritten. Without a base, a corrected page must still match the proposal's digest."""
     memory = Path(memory)
     now = now or datetime.now()
     prop, err = _require_pending(memory, proposal_id, author)
@@ -597,6 +602,10 @@ def _accept(
         changes = prop.options[option - 1]["changes"]
         chosen_title = str(prop.options[option - 1].get("title", ""))
 
+    # Only a change that carries the whole body depends on how the page looked: it would overwrite anything written
+    # since. Appending a line or replacing one applies to today's page; otherwise accepting one of several proposals
+    # for the same page left the others stale.
+    whole = {c["page"] for c in changes if "body" in c}
     edited_pages: List[str] = []
     if bodies:
         changes = [dict(c) for c in changes]
@@ -607,9 +616,15 @@ def _accept(
                 for k in ("append", "replace", "with_line", "until"):
                     ch.pop(k, None)
                 edited_pages.append(ch["page"])
-    affected = {c["page"] for c in changes}
+    for name in edited_pages:
+        current, base = _current_page_text(memory, name), (bases or {}).get(name)
+        if not isinstance(base, str):
+            whole.add(name)
+        elif current is not None and pg.read_text(name, current).body.strip() != base.strip():
+            return Result(False, "Page '%s' changed while you were editing it, so nothing was applied. Reload and "
+                                 "edit it again." % name)
 
-    for name in sorted(n for n in prop.digests if n in affected or not prop.options):
+    for name in sorted(n for n in whole if n in prop.digests):
         txt = _current_page_text(memory, name)
         if (guard.digest(txt) if txt is not None else None) != prop.digests[name]:
             msg = "Page '%s' changed after this proposal was created and can no longer be applied cleanly." % name
@@ -719,10 +734,11 @@ def accept(
     now: Optional[datetime] = None,
     option: Optional[int] = None,
     bodies: Optional[Dict[str, str]] = None,
+    bases: Optional[Dict[str, str]] = None,
 ) -> Result:
     try:
         with _with_proposals_lock(memory):
-            return _accept(memory, proposal_id, author, now=now, option=option, bodies=bodies)
+            return _accept(memory, proposal_id, author, now=now, option=option, bodies=bodies, bases=bases)
     except guard.BusyError:
         return Result(False, "Could not apply: another process is updating proposals; please try again.")
 

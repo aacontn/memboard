@@ -286,7 +286,10 @@ class Server:
             bodies = body.get("bodies")
             if bodies is not None and not isinstance(bodies, dict):
                 return 400, "`bodies` must be an object mapping page names to text."
-            res = proposals.accept(self.memory, pid, self._owner(), option=opt, bodies=bodies)
+            bases = body.get("bases")
+            if bases is not None and not isinstance(bases, dict):
+                return 400, "`bases` must be an object mapping page names to text."
+            res = proposals.accept(self.memory, pid, self._owner(), option=opt, bodies=bodies, bases=bases)
             return res.ok, res.message
         if action in ("reject", "rechazar"):
             note = body.get("note") if isinstance(body.get("note"), str) else ""

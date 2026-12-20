@@ -526,6 +526,30 @@ class CaptureTests(unittest.TestCase):
         self.assertIn("Closes at eight", prompts[1])
         self.assertNotIn("Ana Perez", prompts[1].split(sessions.BEGIN_MARKER)[1])
 
+    def program_session(self, entrypoint="sdk-cli"):
+        path = self.sessions_dir / "program.jsonl"
+        rec = {"type": "user", "message": {"content": "Summarize this."}, "cwd": str(self.repo),
+               "timestamp": "2026-12-07T10:00:00", "entrypoint": entrypoint}
+        with open(str(path), "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec) + "\n")
+        return path
+
+    def test_sessions_run_by_a_program_are_not_read(self):
+        self.set_agent_response({"remember": [], "handoff": ""})
+        path = self.program_session()
+        res = capture.capture(self.memory, path, now=NOW)
+        self.assertIn("A program ran that session", res.message)
+        self.assertEqual(self.received_prompts(), [])
+        self.program_session(entrypoint="cli")       # a person continued it: now it is theirs
+        capture.capture(self.memory, path, now=NOW)
+        self.assertEqual(len(self.received_prompts()), 1)
+
+    def test_setting_allows_reading_program_sessions(self):
+        self.set_agent_response({"remember": [], "handoff": ""})
+        self.assertTrue(config.set_value(self.memory, "capture.programs", True)[0])
+        capture.capture(self.memory, self.program_session(), now=NOW)
+        self.assertEqual(len(self.received_prompts()), 1)
+
     def test_missing_command_does_nothing(self):
         path = self.write_session()
         res = capture.capture(self.memory, path, now=NOW)

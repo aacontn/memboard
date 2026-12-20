@@ -734,6 +734,9 @@ def _capture_impl(memory: Path, session_path: Union[str, Path], author: str, age
     with _CaptureLock(memory, timeout + 30) as acquired:
         if not acquired:
             return CaptureResult(message="Another capture is already running; skipped.")
+        if not config.get(memory, "capture.programs", home, env) \
+                and agent in sessions.NAMES and sessions.from_program(agent, Path(session_path)):
+            return CaptureResult(message="A program ran that session, not a person; it was not read.")
         sess = from_file(session_path, agent)
         if sess is None:
             return CaptureResult(message="Could not read transcript or it contains no owner messages.")

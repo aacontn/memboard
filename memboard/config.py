@@ -68,6 +68,9 @@ DEFINED: List[Setting] = [
             "What happens to captured session items: `propose` saves everything as proposals for your approval; "
             "`note` writes explicit user facts directly (with undo history) and leaves uncertain items as proposals.",
             choices=("propose", "note")),
+    Setting("capture.programs", BOOLEAN, False, MEMORY,
+            "Also read sessions that a program ran rather than you (for example `claude -p` from a scheduled job). "
+            "Off by default: nobody is talking in them, and they are often summaries of other sessions."),
     Setting("capture.min_messages", NUMBER, 1, MEMORY,
             "Minimum number of user messages required in a session before end-of-session capture runs."),
     Setting("expires.warn_days", NUMBER, 14, MEMORY,
@@ -103,6 +106,7 @@ LEGACY_KEY_MAP: Dict[str, str] = {
     "sesiones.leer": "sessions.read",
     "captura.con": "capture.command",
     "captura.modo": "capture.mode",
+    "captura.programas": "capture.programs",
     "captura.minimo": "capture.min_messages",
     "vence.aviso_dias": "expires.warn_days",
     "traspaso.dias": "handoff.days",

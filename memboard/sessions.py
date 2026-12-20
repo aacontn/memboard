@@ -156,6 +156,25 @@ def _read_claude(path: Path) -> Tuple[str, List[Tuple[str, str, str]]]:
     return project, raw_msgs
 
 
+def from_program(agent: str, path: Path) -> bool:
+    """Whether a program ran this session (`claude -p`, the SDK, `codex exec`) rather than a person typing.
+    A session that started that way and was continued by a person counts as a person's. If the file does not say,
+    it is not a program's."""
+    marks = set()
+    for rec in _records(path):
+        if agent == CLAUDE:
+            mark = rec.get("entrypoint")
+            program = isinstance(mark, str) and mark.startswith("sdk")
+        else:
+            payload = rec.get("payload")
+            if rec.get("type") != "session_meta" or not isinstance(payload, dict):
+                continue
+            mark, program = payload.get("originator"), payload.get("source") == "exec"
+        if isinstance(mark, str) and mark:
+            marks.add(program)
+    return marks == {True}
+
+
 def _read_codex(path: Path) -> Tuple[str, List[Tuple[str, str, str]]]:
     project, raw_msgs = "", []
     for rec in _records(path):
@@ -286,6 +305,8 @@ def collect(home: Path, env: Dict[str, str], since: Optional[datetime] = None,
         if len(sessions_list) >= max_sessions:
             break
         try:
+            if from_program(agent, path):
+                continue
             sess = _parse_session(agent, path, max_per_session, mtime)
         except Exception:
             continue

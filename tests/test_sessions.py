@@ -336,5 +336,31 @@ class SessionsTests(unittest.TestCase):
         self.assertEqual(sessions.summary([])["sessions"], 0)
 
 
+class FromProgram(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self._tmp.name)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def write(self, name, records):
+        path = self.dir / name
+        path.write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf-8")
+        return path
+
+    def test_claude_sdk_session_is_a_program_until_a_person_continues_it(self):
+        sdk = {"type": "user", "entrypoint": "sdk-cli"}
+        self.assertTrue(sessions.from_program(sessions.CLAUDE, self.write("a.jsonl", [sdk])))
+        self.assertFalse(sessions.from_program(sessions.CLAUDE, self.write("b.jsonl", [sdk, dict(sdk, entrypoint="cli")])))
+        self.assertFalse(sessions.from_program(sessions.CLAUDE, self.write("c.jsonl", [{"type": "user"}])))
+
+    def test_codex_exec_session_is_a_program(self):
+        meta = {"type": "session_meta", "payload": {"originator": "codex_exec", "source": "exec"}}
+        self.assertTrue(sessions.from_program(sessions.CODEX, self.write("a.jsonl", [meta])))
+        cli = {"type": "session_meta", "payload": {"originator": "codex_cli_rs", "source": "cli"}}
+        self.assertFalse(sessions.from_program(sessions.CODEX, self.write("b.jsonl", [cli])))
+
+
 if __name__ == "__main__":
     unittest.main()
